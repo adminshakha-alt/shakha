@@ -7,55 +7,77 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Public+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 <style>
-/* 10.21.2: the same look as the upload page: the green band with the leaf and the flower, and a card of files lifted over it */
-.uph{position:relative;overflow:hidden;background:#0D3A2C;color:#fff;padding:44px 0 96px}
-.uph::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 70% at 6% 100%,rgba(242,182,50,.14),transparent 70%),radial-gradient(50% 70% at 98% 60%,rgba(46,160,112,.34),transparent 70%)}
-.uph .shape.sL{left:-90px;top:26px;width:230px;height:230px}.uph .shape.sR{right:-70px;top:8px;width:200px;height:200px}
-.uph .in{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:0 20px;text-align:center}
-.upill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid rgba(242,182,50,.45);color:#F8D98A;font-size:14px;background:rgba(242,182,50,.08);max-width:100%;overflow-wrap:anywhere}
-.upill i{width:7px;height:7px;border-radius:50%;background:#F2B632;flex:none}
-.upill .pw{min-width:0}.upill .pf,.upill .pt{display:inline-block}.upill .pt::before{content:"\00B7";margin:0 6px}
-@media(max-width:560px){.upill{border-radius:18px;padding:8px 16px}.upill .pf,.upill .pt{display:block}.upill .pt{font-size:13px;opacity:.9;margin-top:1px}.upill .pt::before{content:none}}
-.uph h1{font-size:clamp(1.7rem,4.6vw,2.5rem);font-weight:700;letter-spacing:-.02em;margin:16px 0 8px;overflow-wrap:anywhere}
-.uph .sub{color:#CFE0D8;font-size:15.5px;overflow-wrap:anywhere}
-.cx{position:relative;z-index:2;max-width:680px;margin:-64px auto 0;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:22px;padding:24px 24px 14px;box-sizing:border-box;box-shadow:0 18px 44px rgba(13,58,44,.14)}
+/* 29 Nov 2026 (owner): the page is the sending firm's own, like the upload page: its letterhead at the top (logo or initials, name,
+   the line under it, address and how to reach it), then what is shared, for whom and till when, then the documents.
+   No folders: the client sees each document by its name. Everything takes the page's tokens, so it reads the same in light and dark. */
+body{background:var(--bg)}
+.lh{background:var(--card);border-bottom:1px solid var(--line);box-shadow:inset 0 4px 0 var(--g)}
+.col{max-width:720px;margin:0 auto;padding:0 20px;box-sizing:border-box}
+.lhTop{display:flex;align-items:center;gap:16px;padding:26px 0 18px}
+.lhLogo{flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:14px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.lhLogo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;padding:6px;box-sizing:border-box;object-fit:contain}
+.lhLogo.mono{background:var(--g);border-color:transparent;color:#fff;font:700 22px/1 var(--f-d);letter-spacing:.01em}
+.lhName{min-width:0;flex:1}
+.lhName b{display:block;font:700 clamp(1.25rem,3.4vw,1.6rem)/1.15 var(--f-d);letter-spacing:-.015em;color:var(--fg);overflow-wrap:anywhere}
+.lhName span{display:block;margin-top:4px;font-size:14.5px;color:var(--mu);overflow-wrap:anywhere}
+.lhSafe{flex:none;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font:600 13px/1 var(--f-b);white-space:nowrap}
+.lhSafe svg,.lhMeta svg,.rqF svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lhMeta{display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 0 14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mu)}
+.lhMeta span,.lhMeta a{display:inline-flex;align-items:flex-start;gap:7px;min-width:0;color:inherit;text-decoration:none;overflow-wrap:anywhere;line-height:1.45}
+.lhMeta svg{margin-top:2px}
+.lhName .lhAdr{display:flex;align-items:flex-start;gap:6px;margin-top:6px;font-size:13.5px;line-height:1.45}.lhName .lhAdr span{display:block;margin:0;font-size:inherit}.lhAdr svg{width:14px;height:14px;flex:none;margin-top:3px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lhMeta a:hover{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.lhMeta a:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.rq .col{padding-top:28px;padding-bottom:22px}
+.rqK{font:700 12.5px/1 var(--f-b);letter-spacing:.08em;text-transform:uppercase;color:var(--link)}
+.rq h1{font:700 clamp(1.6rem,4.4vw,2.2rem)/1.12 var(--f-d);letter-spacing:-.02em;margin:10px 0 0;color:var(--fg);overflow-wrap:anywhere;text-wrap:pretty}
+.rqF{display:flex;flex-wrap:wrap;gap:8px 10px;margin:16px 0 0;padding:0}
+.rqF div{display:inline-flex;align-items:center;gap:8px;min-width:0;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14.5px;line-height:1.3}
+.rqF svg{color:var(--mu)}
+.rqF dt{color:var(--mu)}.rqF dd{margin:0;font-weight:600;color:var(--fg);overflow-wrap:anywhere}
+@media(max-width:560px){.col{padding:0 14px}.lhTop{gap:12px;padding:22px 0 14px}.lhLogo{width:50px;height:50px;border-radius:12px}.lhLogo.mono{font-size:19px}.lhSafe{padding:8px}.lhSafe span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .lhMeta{flex-direction:column;gap:6px}.rq .col{padding-top:22px;padding-bottom:16px}.rqF div{padding:7px 10px;font-size:14px}}
+/* the card of documents */
+.cx{position:relative;max-width:720px;margin:0 auto;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:22px;padding:24px 24px 14px;box-sizing:border-box;box-shadow:0 1px 2px rgba(13,58,44,.05),0 14px 34px -18px rgba(13,58,44,.22)}
 .cx h1{font-size:20px;margin:0 0 6px;overflow-wrap:anywhere}.cx p{font-size:15px;line-height:1.55;overflow-wrap:anywhere}.mu{font-size:13.5px;color:var(--mu)}
 .note{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:6px}.note p+p{margin-top:6px}
-/* Download All, above the files */
 .all{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--ok-bg)}
 .all b{font-size:15.5px}.all .mu{display:block;margin-top:2px}
-.dlb{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;background:#17614A;color:#fff;font:inherit;font-weight:700;font-size:14.5px;padding:10px 16px;min-height:44px;cursor:pointer;white-space:nowrap}
-.dlb:hover{background:#0D3A2C}.dlb:disabled{opacity:.65;cursor:default}.dlb:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.dlb.gh{background:transparent;color:var(--link);border:1.5px solid var(--line)}.dlb.gh:hover{border-color:var(--link);background:transparent}
+.dlb{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;background:var(--g);color:#fff;font:inherit;font-weight:700;font-size:14.5px;padding:10px 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+.dlb:hover{filter:brightness(.9)}.dlb:disabled{opacity:.65;cursor:default}.dlb:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.dlb.gh{background:transparent;color:var(--link);border:1.5px solid var(--line)}.dlb.gh:hover{border-color:var(--link);filter:none}
 .dlb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-/* a folder heading, with how many files are in it */
-.grp{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 10px}.grp h2{font-size:17px;font-weight:600;min-width:0;overflow-wrap:anywhere}.grp span{flex:none;font-size:13px;color:var(--mu);font-weight:600;white-space:nowrap}
-.it{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--card)}
+.lst{margin-top:16px}
+.it{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:14px 0}.lst .it:first-child{border-top:0}
 .it .ic{flex:none;width:40px;height:40px;border-radius:10px;background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--ok)}
 .it .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .it .nm{flex:1;min-width:0}.it .nm b{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere}.it .nm small{display:block;font-size:12.5px;color:var(--mu);margin-top:2px}
-.ln{font-size:13.5px;margin:-4px 0 10px;overflow-wrap:anywhere}.ln.bad{color:var(--bad)}.ln.ok{color:var(--ok)}
+.ln{font-size:13.5px;margin:-6px 0 8px 52px;overflow-wrap:anywhere}.ln:empty{display:none}.ln.bad{color:var(--bad)}.ln.ok{color:var(--ok)}.all+.ln{margin-left:0;margin-top:6px}
 .spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--ok);border-radius:50%;animation:r .9s linear infinite;margin:8px 0 14px}@keyframes r{to{transform:rotate(360deg)}}
-.plain{margin-top:24px}.foot2{text-align:center;font-size:13px;opacity:.75;margin:18px 0 28px}
-@media(max-width:700px){.uph{padding:30px 0 86px}.cx{margin:-60px 12px 0;padding:18px 14px 8px;border-radius:18px}.uph .shape{display:none}.all .dlb{width:100%}.it{flex-wrap:wrap}.it .nm{flex:1 1 calc(100% - 56px)}.it .dlb{margin-left:52px}}
+.plain{margin-top:24px}.foot2{text-align:center;font-size:13px;color:var(--mu);margin:22px 16px 30px;line-height:1.7;overflow-wrap:anywhere}.foot2 a{color:inherit}.foot2 #sentBy:empty{display:none}.foot2 #sentBy{display:block;color:var(--fg);font-weight:600}
+@media(max-width:700px){.cx{margin:0 12px;padding:18px 14px 8px;border-radius:18px}.all .dlb{width:100%}.it{flex-wrap:wrap}.it .nm{flex:1 1 calc(100% - 56px)}.it .dlb{margin-left:52px}}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
 </style>
 <noscript><style>#box h1,#box .spin{display:none}</style></noscript></head><body>
 <main id="main">
-<header class="uph" id="head" hidden><span class="shape sL" aria-hidden="true"></span><span class="shape sR" aria-hidden="true"></span><div class="in" id="headIn"></div></header>
+<header class="lh" id="head" hidden><div class="col" id="headIn"></div></header>
+<section class="rq" id="rq" hidden><div class="col" id="rqIn"></div></section>
 <div class="cx plain" id="box" aria-live="polite"><h1>Opening your documents</h1><div class="spin"></div><noscript><p>This page needs JavaScript. Please open the link in Chrome, Safari, Edge or Firefox.</p></noscript></div>
-<p class="foot2"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">Privacy Policy</a> · <a href="terms.html" target="_blank" rel="noopener" style="color:inherit">Terms of Use</a></p></main>
+<p class="foot2"><span id="sentBy"></span>Powered by <a href="https://www.shakha360.com/" target="_blank" rel="noopener">Shakha 360</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a></p></main>
 <script>
 /* Shakha 360 web app address (the same one as upload.html) */
 var APP = 'https://shakha360-327918432563.asia-south1.run.app/exec';
-var APP_READY = fetch('shakha-config.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) { if (c && /^https:\/\//.test(c.api || '')) APP = c.api; }).catch(function () { });
+/* opened from a test server on this computer, the page talks to that server, never to the live one */
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) APP = location.origin + '/exec';
+var APP_READY = fetch('shakha-config.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) { if (c && /^https:\/\//.test(c.api || '') && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) APP = c.api; }).catch(function () { });
 (function () {
   var q = new URLSearchParams(location.search), K = { f: q.get('f') || '', s: q.get('s') || '', t: q.get('t') || '' };
-  var box = document.getElementById('box'), head = document.getElementById('head'), headIn = document.getElementById('headIn');
+  var box = document.getElementById('box'), head = document.getElementById('head'), headIn = document.getElementById('headIn'), rq = document.getElementById('rq'), rqIn = document.getElementById('rqIn'), sentBy = document.getElementById('sentBy');
   /* everything shown here is set as text, never as page code */
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function svg(d) { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); d.forEach(function (x) { var p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', x); s.appendChild(p); }); return s; }
-  var I_DL = ['M12 4v12m0 0-5-5m5 5 5-5', 'M4 20h16'], I_DOC = ['M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z', 'M14 3v5h5', 'M9 13h6M9 17h4'];
-  function fail(t, m) { head.hidden = true; box.className = 'cx plain'; box.textContent = ''; box.appendChild(el('h1', '', t)); box.appendChild(el('p', '', m)); }
+  function ico(d) { var x = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); x.setAttribute('viewBox', '0 0 24 24'); x.setAttribute('aria-hidden', 'true'); d.split('|').forEach(function (dd) { var p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', dd); x.appendChild(p); }); return x; }
+  var I_DL = 'M12 4v12m0 0-5-5m5 5 5-5|M4 20h16', I_DOC = 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z|M14 3v5h5|M9 13h6M9 17h4';
+  function fail(t, m) { head.hidden = true; rq.hidden = true; sentBy.textContent = ''; box.className = 'cx plain'; box.textContent = ''; box.appendChild(el('h1', '', t)); box.appendChild(el('p', '', m)); }
   function post(o) { var b = {}; for (var k in K) b[k] = K[k]; for (var j in o) b[j] = o[j];
     return APP_READY.then(function () { return fetch(window.SHAKHA_APP || APP, { method: 'POST', credentials: 'omit', redirect: 'follow', cache: 'no-store', body: JSON.stringify(b) }); }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json().catch(function () { throw new Error('HTTP reply not readable'); }); }); }
@@ -66,7 +88,7 @@ var APP_READY = fetch('shakha-config.json', { cache: 'no-store' }).then(function
   function get(f, tries) { tries = tries || 0;
     return post({ sh: 'get', file: f.id }).then(function (j) { if (!j.ok) throw new Error(j.error || 'Please try again.'); return { name: j.name || f.name, data: bytes(j.base64) }; },
       function (e) { if (tries < 2) return new Promise(function (y) { setTimeout(y, 1500 * (tries + 1)); }).then(function () { return get(f, tries + 1); }); throw new Error('Could not get it. Check your connection and try again.'); }); }
-  /* 10.21.2: Download All makes one ZIP file here, in the browser: the files as they are (PDFs are already packed), in their folders */
+  /* Download All makes one ZIP file here, in the browser: the files as they are (PDFs are already packed), side by side */
   function crc32(u) { var t = crc32.t, c; if (!t) { t = crc32.t = []; for (var n = 0; n < 256; n++) { c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } }
     c = 0xFFFFFFFF; for (var i = 0; i < u.length; i++) c = t[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
   function zip(files) { var enc = new TextEncoder(), parts = [], cen = [], off = 0, d = new Date();
@@ -79,23 +101,48 @@ var APP_READY = fetch('shakha-config.json', { cache: 'no-store' }).then(function
     var cs = 0; cen.forEach(function (x) { cs += x.byteLength; });
     var z = new DataView(new ArrayBuffer(22)); z.setUint32(0, 0x06054b50, true); z.setUint16(8, files.length, true); z.setUint16(10, files.length, true); z.setUint32(12, cs, true); z.setUint32(16, off, true);
     return new Blob(parts.concat(cen, [z.buffer]), { type: 'application/zip' }); }
-  var safe = function (s) { return String(s || '').replace(/[\\:*?"<>|]+/g, '-').replace(/^[\s.\/]+|[\s.]+$/g, '') || 'Document'; };
+  var safe = function (s) { return String(s || '').replace(/[\\\/:*?"<>|]+/g, '-').replace(/^[\s.]+|[\s.]+$/g, '') || 'Document'; };
+  /* the letterhead: the firm that sent the link (the same as the upload page). Its logo when the office has one (else its initials), its
+     name, the line under it, and its address, phone, email and website when the server sends them. Links are built here, never taken as sent. */
+  function letterhead(o) { headIn.textContent = '';
+    /* 29 Nov 2026 (owner): the firm's own colour (Invoice Design) for the letterhead's line, the initials and the buttons */
+    if (/^#[0-9a-f]{6}$/i.test((o.brand || {}).accent || '')) { document.documentElement.style.setProperty('--g', o.brand.accent); document.documentElement.style.setProperty('--brand', o.brand.accent); document.documentElement.style.setProperty('--link', o.brand.accent); }
+    var B = o.brand || {}, top = el('div', 'lhTop'), lg = el('span', 'lhLogo');
+    function mono() { var w = String(o.firm || '').replace(/^\s*m\/s\.?\s*/i, '').split(/[\s.&,]+/).filter(function (x) { return x && !/^(and|co|llp|ltd|pvt|the)$/i.test(x); }); var t = ((w[0] || '').charAt(0) + (w[1] || '').charAt(0)).toUpperCase(); lg.className = 'lhLogo mono'; lg.textContent = t || '•'; lg.setAttribute('aria-hidden', 'true'); }
+    if (typeof B.logo === 'string' && /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(B.logo)) { var im = new Image(); im.alt = o.firm + ' logo'; im.onerror = function () { lg.textContent = ''; mono(); }; im.src = B.logo; lg.appendChild(im); } else mono();
+    var nm = el('div', 'lhName'); nm.appendChild(el('b', '', o.firm)); if (o.tagline) nm.appendChild(el('span', '', o.tagline));
+    var sf = el('span', 'lhSafe'); sf.appendChild(ico('M6 11V8a6 6 0 0 1 12 0v3|M5 11h14v10H5z')); sf.appendChild(el('span', '', 'Private link')); sf.title = 'Only someone with this link can open these documents';
+    top.appendChild(lg); top.appendChild(nm); top.appendChild(sf); headIn.appendChild(top);
+    var meta = el('div', 'lhMeta'), T = function (x) { return typeof x === 'string' ? x.trim().slice(0, 240) : ''; };
+    function bit(d, txt, href) { var e = el(href ? 'a' : 'span'); if (href) { e.href = href; if (/^https:/.test(href)) { e.target = '_blank'; e.rel = 'noopener noreferrer'; } } e.appendChild(ico(d)); e.appendChild(el('span', '', txt)); meta.appendChild(e); }
+    if (T(B.addr)) { var ad = el('span', 'lhAdr'); ad.appendChild(ico('M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z|M12 12.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2z')); ad.appendChild(el('span', '', T(B.addr))); nm.appendChild(ad); }
+    var ph = T(B.phone); if (ph) bit('M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.2 2 2 0 0 1 6.5 3z', ph, /^[+\d][\d\s()-]{5,22}$/.test(ph) ? 'tel:' + ph.replace(/[^\d+]/g, '') : '');
+    var em = T(B.email); if (/^[^@\s<>"']+@[^@\s<>"']+\.[^@\s<>"']+$/.test(em)) bit('M3 6h18v12H3z|M3.5 6.5l8.5 6.5 8.5-6.5', em, 'mailto:' + em);
+    var wb = T(B.web).replace(/^https?:\/\//i, '').replace(/\/+$/, ''); if (/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(\/[^\s"'<>]*)?$/i.test(wb)) bit('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M3 12h18|M12 3c2.5 2.7 2.5 15.3 0 18|M12 3c-2.5 2.7-2.5 15.3 0 18', wb, 'https://' + wb);
+    if (meta.children.length) headIn.appendChild(meta);
+    head.hidden = false; sentBy.textContent = 'This link was sent to you by ' + o.firm + '.'; }
+  /* 29 Nov 2026 (owner): a file's name as the client reads it: underscores and doubled spaces made plain spaces (the file saved keeps its own name) */
+  function tidy(n) { return String(n || '').replace(/_+/g, ' ').replace(/\s{2,}/g, ' ').replace(/\s+(\.[A-Za-z0-9]{1,5})$/, '$1').trim() || 'Document'; }
   function draw(o) {
-    document.title = 'Shared documents · ' + o.firm; box.className = 'cx'; box.textContent = ''; headIn.textContent = ''; head.hidden = false;
-    /* the band: who shared, what, for whom, till when */
-    /* 10.21.3: the firm and its line under the name are each kept whole: side by side with a dot on a computer, one under the other on a phone */
-    var pill = el('span', 'upill'); pill.appendChild(el('i')); var pw = el('span', 'pw'); pw.appendChild(el('span', 'pf', o.firm)); if (o.tagline) pw.appendChild(el('span', 'pt', o.tagline)); pill.appendChild(pw); headIn.appendChild(pill);
-    headIn.appendChild(el('h1', '', o.title));
-    headIn.appendChild(el('p', 'sub', 'For ' + o.client + (o.expText ? ' · This link works till ' + o.expText : '')));
+    document.title = 'Documents · ' + o.firm; box.className = 'cx'; box.textContent = ''; rqIn.textContent = ''; rq.hidden = false;
+    letterhead(o);
+    var files = (o.files || []).slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+    var total = 0; files.forEach(function (f) { total += f.size || 0; });
+    /* what is shared, for whom, till when */
+    rqIn.appendChild(el('p', 'rqK', 'Documents for you'));
+    rqIn.appendChild(el('h1', '', o.title));
+    var facts = el('dl', 'rqF'); function fact(d, k, v) { var r = el('div'); r.appendChild(ico(d)); r.appendChild(el('dt', '', k)); r.appendChild(el('dd', '', v)); facts.appendChild(r); }
+    if (o.client) fact('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z|M4.5 20.5a7.5 7.5 0 0 1 15 0', 'For', o.client);
+    if (files.length) fact(I_DOC, 'Documents', String(files.length));
+    if (o.expText) fact('M4 6h16v15H4z|M4 10.5h16|M8.5 3.5v4|M15.5 3.5v4', 'Link works till', o.expText);
+    rqIn.appendChild(facts);
     var note = el('div', 'note'); if (o.message) note.appendChild(el('p', '', o.message));
     note.appendChild(el('p', 'mu', 'Download each document, or all of them in one ZIP file. No sign-in is needed. Please don\'t forward this link; if something is missing, contact the office.'));
     box.appendChild(note);
-    if (!o.files.length) { box.appendChild(el('p', '', 'No documents are shared on this link any more. Please contact the office.')); return; }
-    var files = o.files.slice().sort(function (a, b) { return (a.folder + '/' + a.name).localeCompare(b.folder + '/' + b.name); });
-    var total = 0; files.forEach(function (f) { total += f.size || 0; });
+    if (!files.length) { box.appendChild(el('p', '', 'No documents are shared on this link any more. Please contact the office.')); return; }
     if (files.length > 1) {
       var all = el('div', 'all'), aw = el('div'); aw.appendChild(el('b', '', 'All ' + files.length + ' documents')); aw.appendChild(el('span', 'mu', 'One ZIP file · ' + size(total))); all.appendChild(aw);
-      var ab = el('button', 'dlb'); ab.type = 'button'; ab.appendChild(svg(I_DL)); var at = el('span', '', 'Download All'); ab.appendChild(at); all.appendChild(ab); box.appendChild(all);
+      var ab = el('button', 'dlb'); ab.type = 'button'; ab.appendChild(ico(I_DL)); var at = el('span', '', 'Download All'); ab.appendChild(at); all.appendChild(ab); box.appendChild(all);
       var aln = el('div', 'ln', ''); aln.setAttribute('role', 'status'); box.appendChild(aln);
       ab.onclick = function () { ab.disabled = true; aln.className = 'ln'; aln.textContent = ''; var got = [], bad = [], used = {}, i = 0;
         (function next() {
@@ -105,23 +152,21 @@ var APP_READY = fetch('shakha-config.json', { cache: 'no-store' }).then(function
             aln.className = bad.length ? 'ln bad' : 'ln ok'; aln.textContent = bad.length ? 'The ZIP file has ' + got.length + ' of ' + files.length + ' documents. Not included: ' + bad.join(', ') + '. Download those one by one.' : 'Saved as ' + safe(o.title) + '.zip.'; return; }
           var f = files[i++]; at.textContent = 'Preparing ' + i + ' of ' + files.length + '…';
           get(f).then(function (x) {
-            /* each file keeps its folder; two of the same name in one folder get (2), (3) */
-            var path = (f.folder ? f.folder.split('/').map(safe).join('/') + '/' : '') + safe(x.name), p = path, n = 1; while (used[p.toLowerCase()]) { n++; p = path.replace(/(\.[^.\/]+)?$/, function (e) { return ' (' + n + ')' + (e || ''); }); } used[p.toLowerCase()] = 1;
+            /* two files of the same name get (2), (3) */
+            var path = safe(x.name), p = path, n = 1; while (used[p.toLowerCase()]) { n++; p = path.replace(/(\.[^.]+)?$/, function (e) { return ' (' + n + ')' + (e || ''); }); } used[p.toLowerCase()] = 1;
             got.push({ name: p, data: x.data }); }, function () { bad.push(f.name); }).then(next);
         })(); };
     }
-    var last = null, grp = null;
+    var lst = el('div', 'lst'); box.appendChild(lst);
     files.forEach(function (f) {
-      if (f.folder !== last) { last = f.folder; if (f.folder) { var g = el('div', 'grp'); g.appendChild(el('h2', '', f.folder.split('/').join(' › '))); grp = el('span', '', ''); g.appendChild(grp); grp._n = 0; box.appendChild(g); } else grp = null; }
-      if (grp) { grp._n++; grp.textContent = grp._n + (grp._n === 1 ? ' file' : ' files'); }
-      var row = el('div', 'it'), ic = el('span', 'ic'); ic.appendChild(svg(I_DOC)); row.appendChild(ic);
-      var nm = el('div', 'nm'); nm.appendChild(el('b', '', f.name)); nm.appendChild(el('small', '', size(f.size || 0))); row.appendChild(nm);
-      var b = el('button', 'dlb gh'); b.type = 'button'; b.setAttribute('aria-label', 'Download ' + f.name); b.appendChild(svg(I_DL)); var bt = el('span', '', 'Download'); b.appendChild(bt); row.appendChild(b);
+      var row = el('div', 'it'), ic = el('span', 'ic'); ic.appendChild(ico(I_DOC)); row.appendChild(ic);
+      var nm = el('div', 'nm'); nm.appendChild(el('b', '', tidy(f.name))); nm.appendChild(el('small', '', size(f.size || 0))); row.appendChild(nm);
+      var b = el('button', 'dlb gh'); b.type = 'button'; b.setAttribute('aria-label', 'Download ' + f.name); b.appendChild(ico(I_DL)); var bt = el('span', '', 'Download'); b.appendChild(bt); row.appendChild(b);
       var er = el('div', 'ln', ''); er.setAttribute('role', 'status');
       b.onclick = function () { b.disabled = true; bt.textContent = 'Opening…'; er.className = 'ln'; er.textContent = '';
         get(f).then(function (x) { b.disabled = false; bt.textContent = 'Download'; save(x.name, new Blob([x.data], { type: 'application/octet-stream' })); },
           function (e) { b.disabled = false; bt.textContent = 'Download'; er.className = 'ln bad'; er.textContent = e.message; }); };
-      box.appendChild(row); box.appendChild(er);
+      lst.appendChild(row); lst.appendChild(er);
     });
   }
   if (!K.f || !K.s || !K.t) return fail('This link is not complete', 'Please open the full link from the email or message the office sent you.');
