@@ -165,7 +165,7 @@ function codeBox(inp){
     /* back to typing without an animation (a check that could not be made) */
     reset(){st.classList.remove("pulse","float","good","shake");phase="typing";inp.readOnly=false;full=false;row();draw()}};
   CB_MAP.set(inp,api);return api}
-/* every code input gets its boxes as soon as it is drawn, wherever it is (sign-in, dialogs, My Account, the Tally Connector) */
+/* every code input gets its boxes as soon as it is drawn, wherever it is (sign-in, dialogs, My Account, the Shakha Connector) */
 {let cbQ=false;const cbScan=()=>{cbQ=false;document.querySelectorAll(CB_SEL).forEach(i=>{if(!CB_MAP.has(i)&&i.isConnected&&i.parentNode)codeBox(i)})};
   new MutationObserver(()=>{if(!cbQ){cbQ=true;requestAnimationFrame(cbScan)}}).observe(document.documentElement,{childList:true,subtree:true})}
 window.cbOf = cbOf;
