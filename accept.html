@@ -194,7 +194,7 @@ var APP_READY = fetch('shakha-config.json', { cache: 'no-store' }).then(function
   /* the letterhead: the firm that sent the letter (the same as the upload page) */
   function letterhead(o) { headIn.textContent = '';
     /* 29 Nov 2026 (owner): the firm's own colour (Invoice Design) for the letterhead's line, the initials and the buttons */
-    if (/^#[0-9a-f]{6}$/i.test((o.brand || {}).accent || '')) { document.documentElement.style.setProperty('--g', o.brand.accent); document.documentElement.style.setProperty('--brand', o.brand.accent); document.documentElement.style.setProperty('--link', o.brand.accent); }
+    if (/^#[0-9a-f]{6}$/i.test((o.brand || {}).accent || '')) { document.documentElement.style.setProperty('--g', o.brand.accent); document.documentElement.style.setProperty('--brand', o.brand.accent); if (!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.style.setProperty('--link', o.brand.accent); }
     var B = o.brand || {}, top = el('div', 'lhTop'), lg = el('span', 'lhLogo');
     function mono() { var w = String(o.firm || '').replace(/^\s*m\/s\.?\s*/i, '').split(/[\s.&,]+/).filter(function (x) { return x && !/^(and|co|llp|ltd|pvt|the)$/i.test(x); }); var t = ((w[0] || '').charAt(0) + (w[1] || '').charAt(0)).toUpperCase(); lg.className = 'lhLogo mono'; lg.textContent = t || '•'; lg.setAttribute('aria-hidden', 'true'); }
     if (typeof B.logo === 'string' && /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(B.logo)) { var im = new Image(); im.alt = o.firm + ' logo'; im.onerror = function () { lg.textContent = ''; mono(); }; im.src = B.logo; lg.appendChild(im); } else mono();
