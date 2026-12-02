@@ -215,8 +215,8 @@
       }, d === 0 ? 0 : "-=0.34");
     }
     tl.fromTo($$(".sx-dot", svg),
-      { opacity: 0, scale: 0, transformOrigin: "50% 50%" },
-      { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2.4)", stagger: 0.022 }, "-=0.30");
+      { opacity: 0, scale: 0.9, transformOrigin: "50% 50%" },
+      { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out", stagger: 0.022 }, "-=0.30");
   }
 
   /* ----------------------------------------------------------
@@ -605,7 +605,7 @@
       var icon = $("span", li), txt = $("div", li);
       if (!icon || !txt) return;
       var tl = gsap.timeline({ scrollTrigger: { trigger: li, start: "top 88%", once: true } });
-      tl.from(icon, { scale: 0, rotation: -40, duration: 0.5, ease: "back.out(2.2)", transformOrigin: "50% 50%" })
+      tl.from(icon, { scale: 0.9, opacity: 0, duration: 0.5, ease: "power2.out", transformOrigin: "50% 50%" })
         .from(txt, { x: -16, opacity: 0, duration: 0.45, ease: "power2.out" }, "-=0.30");
     });
   }
