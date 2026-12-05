@@ -39,6 +39,16 @@ its files remain in its own Drive.
 ## Pages
 
 - [Home](https://www.shakha360.com/): what it does, pricing, demo, questions
+- [CA billing software](https://www.shakha360.com/billing-software-for-ca-firms/)
+- [CA firms with branches](https://www.shakha360.com/multi-branch-ca-firm-software/)
+- [Compliance software](https://www.shakha360.com/ca-compliance-software/)
+- [CA certificate formats](https://www.shakha360.com/ca-certificate-formats/)
+- [Notice tracking](https://www.shakha360.com/gst-income-tax-notice-tracking/)
+- [Tally connector](https://www.shakha360.com/tally-connector/)
+- [Pricing](https://www.shakha360.com/pricing/)
+- [Every feature](https://www.shakha360.com/features/)
+- [Shakha 360 or Excel](https://www.shakha360.com/shakha-360-vs-excel/)
+- [About Shakha 360](https://www.shakha360.com/about/)
 - [Privacy Policy](https://www.shakha360.com/privacy.html): what is kept, where, who can see it, how to have it deleted
 - [Terms of Use](https://www.shakha360.com/terms.html): trial, fees, data ownership, ending the service
 - [Delete your account](https://www.shakha360.com/delete-account.html): how to remove a firm's account and data
