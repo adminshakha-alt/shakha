@@ -29,9 +29,13 @@
 
  /* menu */
  var mb=$('mb'),nav=$('nav'),hd=d.querySelector('.hd');
- function menu(o){nav.classList.toggle('open',o);hd.classList.toggle('menu',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Menu');d.body.style.overflow=o?'hidden':''}
+ function menu(o){nav.classList.toggle('open',o);hd.classList.toggle('menu',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Menu');var mu=mb.querySelector('use');if(mu)mu.setAttribute('href',o?'#i-x':'#i-menu');d.body.style.overflow=o?'hidden':''}
  if(mb){mb.addEventListener('click',function(){menu(!nav.classList.contains('open'))});
-  nav.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)})}
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)})
+  /* turned sideways or made wide with the menu open: the menu closes, so the page is never left locked */
+  if(window.matchMedia){var mq=matchMedia('(min-width:1061px)'),mqf=function(){if(mq.matches&&nav.classList.contains('open'))menu(false)};if(mq.addEventListener)mq.addEventListener('change',mqf);else if(mq.addListener)mq.addListener(mqf)}
+  /* back from another page with the menu left open */
+  window.addEventListener('pageshow',function(){if(nav.classList.contains('open'))menu(false)})}
  var dds=$$('.dd');
  function closeDd(x){dds.forEach(function(q){if(q!==x){q.classList.remove('open');q.querySelector('button').setAttribute('aria-expanded','false')}})}
  dds.forEach(function(q){var b=q.querySelector('button');
@@ -122,9 +126,14 @@
   fm.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var w=a.getAttribute('data-want');if(w){if(!setWant(w)){try{sessionStorage.setItem('shakha-want',w)}catch(x){}}}fabSet(false)});
   d.addEventListener('click',function(e){if(!fm.hidden&&!e.target.closest('#fab'))fabSet(false)});
   d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!fm.hidden){fabSet(false);fb.focus()}});
+  /* where the contact form is on screen the button steps aside */
+  var ft=function(){fab.classList.toggle('top',(window.pageYOffset||0)<260&&d.documentElement.scrollHeight-window.innerHeight>500&&fm.hidden)};ft();window.addEventListener('scroll',ft,{passive:true});
+  var cs=$('contact');if(cs&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(x){fab.classList.toggle('away',x.isIntersecting);if(x.isIntersecting&&!fm.hidden)fabSet(false)})},{rootMargin:'-25% 0px -25% 0px'}).observe(cs)}
   try{var w0=sessionStorage.getItem('shakha-want');if(w0&&setWant(w0))sessionStorage.removeItem('shakha-want')}catch(x){}}
 
  /* policy pages: the section being read is marked in the list */
+ /* the contents list: open on a wide screen, folded on a phone, and it folds again once a section is picked there */
+ var td=d.querySelector('.tocd');if(td&&window.matchMedia){var tw=matchMedia('(min-width:901px)');td.open=tw.matches;td.addEventListener('click',function(e){if(tw.matches&&e.target.closest('summary'))e.preventDefault();else if(!tw.matches&&e.target.closest('ol a'))td.open=false});var tf=function(){td.open=tw.matches};if(tw.addEventListener)tw.addEventListener('change',tf)}
  var toc=$$('.toc ol a');
  if(toc.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)toc.forEach(function(a){if(a.getAttribute('href')==='#'+x.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})})},{rootMargin:'-90px 0px -65% 0px'});
   $$('.doc h2[id]').forEach(function(h){io.observe(h)})}

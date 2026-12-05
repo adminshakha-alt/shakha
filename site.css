@@ -417,6 +417,98 @@ main.in .pshot{max-width:none}main.in .pshot.narrow{max-width:640px}
 @keyframes fabIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(max-width:600px){.fab{right:14px;bottom:14px}}
 
+/* ---- phone fixes, 5 Dec 2026 ---- */
+/* the menu: a blurred header becomes the box a fixed child is measured from, so the open menu was only as tall as the header.
+   With the menu open the header drops its blur and the menu fills the screen and scrolls by itself. */
+@media(max-width:1060px){
+  .hd.menu{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}
+  .nav{top:0;left:0;right:0;bottom:auto;height:100vh;height:100dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    padding:84px max(20px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+  .nav>.dd{display:block;width:100%;flex:none}.nav>a{flex:none}
+  .nav>a:not(.b),.nav>.dd>button{min-height:56px;text-align:left}
+  .nav .ddp a{min-height:52px}.nav .ddp a>div{min-width:0}.nav .ddp small{overflow-wrap:anywhere}
+  .nav .b{flex:none;justify-content:center;min-height:52px}
+  .dd.open .ddp,.dd.open .ddp.mega{animation:none}
+}
+/* the Shakha Connector picture: top to bottom on a phone, where three boxes do not fit side by side */
+@keyframes runv{to{top:calc(100% - 10px)}}
+.mu{container-type:inline-size}
+@container (max-width:400px){
+  .flow{flex-direction:column;align-items:stretch;gap:0;padding:6px 0 12px}
+  .flow .node{text-align:center;padding:11px 12px;font-size:14px}
+  .flow .wire{flex:none;width:2px;min-width:0;height:28px;margin:0 auto}
+  .flow .wire::after{top:0;left:-4px;animation-name:runv}
+}
+/* the round contact button: smaller on a phone, and out of the way where the contact form itself is on screen */
+.fab{transition:opacity .2s,translate .2s}
+.fab.away{opacity:0;translate:0 16px;pointer-events:none}
+@media(max-width:600px){.fab>button{width:52px;height:52px}.fab>button .ico{width:22px;height:22px}.fabm{bottom:62px}.ft{padding-bottom:76px}}
+@media(prefers-reduced-motion:reduce){.fab{transition:none}}
+/* the open menu: no highlight left behind by a finger, only the open group is tinted */
+@media(max-width:1060px){
+  .nav>a:not(.b):hover,.nav>.dd>button:hover{background:none;color:var(--ink)}
+  .nav>.dd.open>button{background:var(--soft);color:var(--soft-ink);padding-left:12px;padding-right:12px;border-radius:12px;border-bottom-color:transparent}
+}
+/* nothing pushes the page wider than the phone: the footer's email breaks instead */
+.ft .wrap>div{min-width:0}.ft ul a{overflow-wrap:break-word;min-width:0}
+@media(max-width:600px){.ft ul a{padding:7px 0;line-height:1.35}}
+/* the comparison table: on a phone each row is its own block, so Shakha 360's answer is never off the side */
+@media(max-width:700px){
+  .tw.cmp table{min-width:0;display:block}.tw.cmp{overflow:visible}
+  .cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .cmp tbody,.cmp tr,.tw.cmp tbody th,.cmp td{display:block;width:auto}
+  .tw.cmp tbody th{padding:16px 16px 4px;border:0;font-size:1.02rem;background:none}
+  .cmp td{padding:8px 16px;border:0}
+  .cmp td::before{content:"Excel and WhatsApp";display:block;font:700 11.5px/1.5 var(--fb);letter-spacing:.07em;text-transform:uppercase;color:var(--mu)}
+  .cmp td.us::before{content:"Shakha 360";color:var(--link)}
+  .cmp td.us{padding-bottom:16px}
+  .cmp tr+tr{border-top:1px solid var(--line)}
+}
+/* invoice rows in the pictures: the name takes the full line, the amount and its tag sit under it */
+@media(max-width:480px){
+  .mrow:has(.amt){flex-wrap:wrap;row-gap:6px}.mrow:has(.amt)>div{flex:1 1 100%}
+  .ticks{flex-direction:column;align-items:center;gap:8px}.ticks li{align-items:flex-start;text-align:left}.ticks .ico{flex:none;margin-top:3px}
+}
+/* the screen tabs under the hero: on a phone they wrap, none is cut at the edge */
+@media(max-width:700px){.tabs{flex-wrap:wrap;justify-content:center;overflow:visible;padding-bottom:0}}
+/* an email address alone on a card is easy to tap */
+.pc p>a[href^="mailto:"]:only-child{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+/* the price table on a phone: the item and its price on one line, what it is under them */
+@media(max-width:520px){
+  .tw table:has(td.amt){display:block}
+  .tw table:has(td.amt) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tw table:has(td.amt) tbody{display:block}
+  .tw table:has(td.amt) tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;padding:14px 16px;border-top:1px solid var(--line)}
+  .tw table:has(td.amt) tr:first-child{border-top:0}
+  .tw table:has(td.amt) th,.tw table:has(td.amt) td{display:block;padding:0;border:0;width:auto}
+  .tw table:has(td.amt) tbody th{grid-column:1;grid-row:1;font-size:1rem;align-self:center}
+  .tw table:has(td.amt) td.amt{grid-column:2;grid-row:1;align-self:center}
+  .tw table:has(td.amt) td:not(.amt){grid-column:1/-1;grid-row:2;margin-top:4px}
+}
+/* the round contact button waits until the reader has moved past the top of the page, where the main buttons are */
+.fab.top{opacity:0;translate:0 16px;pointer-events:none}
+/* figures in a two-across grid never grow wider than their half */
+.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpi{min-width:0}.kpi b{overflow-wrap:anywhere}
+@media(max-width:380px){.kpis{gap:8px}.kpi{padding:12px 10px}.kpi b{font-size:1.15rem}.kpi small{font-size:12.5px}}
+/* the video frame on a phone: a smaller play button and no second line, so nothing is cut at the top */
+@media(max-width:520px){
+  .player button{gap:8px;padding:12px}.player .pl{width:54px;height:54px;box-shadow:0 0 0 8px rgba(242,182,50,.22)}.player .pl svg{width:22px;height:22px;margin-left:3px}
+  .player b{font-size:1.1rem;line-height:1.2}.player small{display:none}
+}
+/* the three data boxes: less padding on a small phone, the icon at the top beside the heading */
+@media(max-width:420px){.own li{padding:16px 14px;gap:12px;align-items:flex-start}}
+/* invoice rows in a narrow card, at any screen size: the name takes the full line */
+@container (max-width:330px){.mrow:has(.amt){flex-wrap:wrap;row-gap:6px}.mrow:has(.amt)>div{flex:1 1 100%}}
+/* policy pages: the contents list folds. Open on a wide screen (site.js), closed on a phone until tapped; the other policies are in the footer there */
+.tocd>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:default}
+.tocd>summary::-webkit-details-marker{display:none}
+.tocd>summary b{margin-bottom:0}.tocd>summary .ico{display:none;width:18px;height:18px;color:var(--mu);transition:transform .2s}
+.tocd>ol{margin-top:10px}
+@media(max-width:900px){
+  .tocd>summary{cursor:pointer;min-height:44px}.tocd>summary .ico{display:block}.tocd[open]>summary .ico{transform:rotate(180deg)}
+  .toc{padding:8px 18px}.toc .others{display:none}.tocd[open]>ol{padding-bottom:10px}
+}
+
 /* the quieter green: weights and edges a step calmer */
 .hero h1,.ph h1,.sh h2,.split h2,.vault h2,.end h2,.psec h2,.stat b,.plan .amt{font-weight:700}
 .eye{background:transparent;padding:0;color:var(--brand)}

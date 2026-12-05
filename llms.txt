@@ -19,7 +19,8 @@ head office sees every office.
 - Client documents: document requests, client files and client logins
 - Certificates and letters: 45 certificate formats, and engagement and appointment letters, with UDIN
 - Reports and exports: sales, collections, outstanding, GST and UDIN reports
-- Tally Connector: invoices and receipts reach TallyPrime on their own
+- GST filing status: one click reads the filing status from the GST portal and marks those returns filed
+- Shakha Connector: invoices and receipts reach TallyPrime on their own; ITR acknowledgements and computations saved to a folder on the computer go to the client's Drive folder, and the return is marked filed
 
 ## Pricing
 
@@ -44,7 +45,7 @@ its files remain in its own Drive.
 - [Compliance software](https://www.shakha360.com/ca-compliance-software/)
 - [CA certificate formats](https://www.shakha360.com/ca-certificate-formats/)
 - [Notice tracking](https://www.shakha360.com/gst-income-tax-notice-tracking/)
-- [Tally connector](https://www.shakha360.com/tally-connector/)
+- [Shakha Connector](https://www.shakha360.com/tally-connector/)
 - [Pricing](https://www.shakha360.com/pricing/)
 - [Every feature](https://www.shakha360.com/features/)
 - [Shakha 360 or Excel](https://www.shakha360.com/shakha-360-vs-excel/)
