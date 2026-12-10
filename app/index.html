@@ -45,7 +45,8 @@ if (window.top !== window.self) { try { window.top.location = window.location.hr
    The screens come from there, so a new version reaches this page as soon as it is made live from the console. */
 var SHAKHA_APP = 'https://shakha360-327918432563.asia-south1.run.app/exec';
 (function () {
-  var q = new URLSearchParams(location.search), keep = 'shakha_page';
+  /* 10.75: ?ws=accounts is the Accounts tab: its own screens, saved apart from the main ones */
+  var q = new URLSearchParams(location.search), ws = q.get('ws') === 'accounts' ? 'accounts' : '', keep = ws ? 'shakha_page_acc' : 'shakha_page';
   /* 8.7: the server address comes from shakha-config.json beside this site, so a new server needs no change here or in the phone app */
   var cfgReady = fetch(new URL('../shakha-config.json', location.href).href, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) { if (c && /^https:\/\//.test(c.api || '')) SHAKHA_APP = c.api; }).catch(function () { });
   function getJson(u) { return fetch(u, { credentials: 'omit', redirect: 'follow', cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
@@ -70,23 +71,38 @@ var SHAKHA_APP = 'https://shakha360-327918432563.asia-south1.run.app/exec';
     ? getJson(SHAKHA_APP + '?app=where').then(function (w) { var ex = w.preview || SHAKHA_APP; return getJson(ex + '?app=where&' + args).then(function (w2) { return [ex, w2]; }); })
     : getJson(SHAKHA_APP + '?app=where&' + args).then(function (w) { return [SHAKHA_APP, w]; }); });
   where.then(function (x) {
-    var exec = x[0], w = x[1], key = exec + '|' + w.build, saved = null;
+    var exec = x[0], w = x[1], key = exec + '|' + w.build;
     /* the version written inside the screens themselves; a saved copy is used only when it is the version the web app runs */
     function built(h) { var m = /<meta name="shakha-build" content="([^"]+)"/.exec((h || '').slice(0, 4000)); return m ? m[1] : ''; }
-    try { saved = JSON.parse(localStorage.getItem(keep) || 'null'); } catch (e) { }
-    if (saved && saved.k === key && saved.h && built(saved.h) === w.build) return start(exec, w, saved.h);
-    try { localStorage.removeItem(keep); } catch (e) { }
+    /* 10.75: the saved screens live in the browser's page cache (room for the main screens and the Accounts tab together); the small
+       local store (about 5 MB) is used only where the page cache is missing, and an old copy kept there is cleared once the cache holds one */
+    var CACHE = 'shakha-pages', CK = new URL('./' + keep + '.page', location.href).href;
+    function lsGet() { try { return JSON.parse(localStorage.getItem(keep) || 'null'); } catch (e) { return null; } }
+    function lsDrop() { try { localStorage.removeItem(keep); } catch (e) { } }
+    function lsPut(o) { try { localStorage.setItem(keep, JSON.stringify(o)); } catch (e) { lsDrop(); } }
+    function savedGet() {
+      if (!window.caches) return Promise.resolve(lsGet());
+      return caches.open(CACHE).then(function (c) { return c.match(CK); }).then(function (r) { return r ? r.json() : lsGet(); }).catch(function () { return lsGet(); });
+    }
+    function savedPut(o) {
+      if (!window.caches) { lsPut(o); return Promise.resolve(); }
+      return caches.open(CACHE).then(function (c) { return c.put(CK, new Response(JSON.stringify(o), { headers: { 'Content-Type': 'application/json' } })); }).then(lsDrop, function () { lsPut(o); });
+    }
     /* just after a release Google can still hand out the old screens for a moment: ask again a few times before using them */
     function page(n) {
-      return getText(exec + '?app=page&v=' + encodeURIComponent(w.build) + '&t=' + Date.now()).then(function (h) {
+      return getText(exec + '?app=page' + (ws ? '&ws=' + ws : '') + '&v=' + encodeURIComponent(w.build) + '&t=' + Date.now()).then(function (h) {
         if (!/SHAKHA VERSION|<!doctype html/i.test(h.slice(0, 2000))) throw new Error('Not the Shakha 360 page');
         var b = built(h);
         if (b && b !== w.build && n > 0) return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return page(n - 1); });
-        if (b === w.build) { try { localStorage.setItem(keep, JSON.stringify({ k: key, h: h })); } catch (e) { try { localStorage.removeItem(keep); } catch (e2) { } } }
-        start(exec, w, h);
+        /* the copy is saved before the screens replace this page */
+        return (b === w.build ? savedPut({ k: key, h: h }) : Promise.resolve()).then(function () { start(exec, w, h); });
       });
     }
-    return page(3);
+    return savedGet().then(function (saved) {
+      if (saved && saved.k === key && saved.h && built(saved.h) === w.build) return start(exec, w, saved.h);
+      lsDrop();
+      return page(3);
+    });
   }).catch(function (e) { console.warn(e); fail(); });
 })();
 </script>
