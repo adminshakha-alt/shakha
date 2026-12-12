@@ -539,3 +539,15 @@ html:not([data-theme=dark]) .mqp{color:var(--mu)}
 html:not([data-theme=dark]){--line:#C6D2CA;--line2:#A9BBB0;--soft:#CFEBDC}
 html:not([data-theme=dark]) .faq details,html:not([data-theme=dark]) .pc,html:not([data-theme=dark]) .bc,html:not([data-theme=dark]) .tw,html:not([data-theme=dark]) .calc,html:not([data-theme=dark]) .tuts,html:not([data-theme=dark]) .steps li{box-shadow:0 1px 2px rgba(13,26,20,.07),0 6px 16px -10px rgba(13,26,20,.18)}
 html:not([data-theme=dark]) .faq summary .ico{background:var(--soft)}
+
+/* 12 Dec 2026: the Accounts card spans the grid; text beside its figures on a wide screen, under them on a narrow one */
+.bc.w6{grid-column:1/-1}
+@media(min-width:981px){.bc.w6{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto 1fr;column-gap:32px;align-items:start}.bc.w6>h3,.bc.w6>p{grid-column:1}.bc.w6>.bv{grid-column:2;grid-row:1/span 3;margin-top:0}}
+.lgf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:8px 0 6px}
+.lgf>div{background:var(--card);padding:10px 12px;min-width:0}
+.lgf small{display:block;color:var(--mu);font-size:12px}
+.lgf b{display:block;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lgf b i{font-style:normal;color:var(--mu);font-size:.8em;font-weight:500;margin-left:3px}
+@container (max-width:460px){.lgf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pgrp+.pgrp{margin-top:30px}
+.pgrp h3{margin:0 0 14px;font-size:18px}
