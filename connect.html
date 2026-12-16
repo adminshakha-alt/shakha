@@ -1,7 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<!-- 22 Nov 2026 security: page rules (what this page may load and talk to) and a guard so it can't be shown inside another site's frame -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://shakha360-327918432563.asia-south1.run.app https://*.run.app https://*.shakha360.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
-<script>if (window.top !== window.self) { document.documentElement.style.display = 'none'; try { window.top.location.replace(window.location.href); } catch (e) { } }</script>
+<script>
+if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location.replace(window.location.href)}catch(e){}}
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Shakha 360 · Connecting your Google account</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Public+Sans:wght@400;500;600;700&display=swap"><link rel="icon" href="shakha360-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
 <style>
 .cx{max-width:560px;margin:24px auto;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:16px;padding:24px 22px;box-sizing:border-box}
@@ -15,39 +16,6 @@
 <main class="wrap docMain" id="main"><div class="cx" id="box"><h1>Connecting your Google account</h1><div class="spin"></div><p>Please keep this page open. Shakha 360 is setting up your firm's folder and data sheet in your Google Drive. This can take a minute or two.</p></div></main>
 <footer class="foot"><div class="wrap"><div><a class="brand" href="index.html"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#17614A"/><path d="M450.1 207.6A200 200 0 1 1 349.9 79.4" fill="none" stroke="#F7F3E8" stroke-width="20" stroke-linecap="round"/><path d="M256 384V172M256 302L200 246M256 288L310 256" fill="none" stroke="#F7F3E8" stroke-width="21" stroke-linecap="round"/><circle cx="256" cy="172" r="28" fill="#F2B632"/><circle cx="194" cy="238" r="26" fill="#F2B632"/><circle cx="316" cy="252" r="26" fill="#F2B632"/><circle cx="391.5" cy="150.1" r="22" fill="#F2B632"/></svg><div><div class="bn">Shakha 360</div></div></a><p>Billing and compliance for CA firms with a head office and branches.</p></div><div><h4>Product</h4><ul><li><a href="index.html#does">What it does</a></li><li><a href="index.html#demo">Demo</a></li><li><a href="index.html#plans">Pricing</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="app/">Sign in</a></li></ul></div><div><h4>Company</h4><ul><li><a href="index.html#contact">Contact</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li><li><a href="mailto:support@shakha360.com">support@shakha360.com</a></li></ul></div><div class="copy"><span>&copy; 2026 Shakha 360</span><span>Made for chartered accountant firms in India</span></div></div></footer>
 <script>
-/* Shakha 360 web app address (Deploy → Manage deployments → Web app URL, ending in /exec) */
-var APP = 'https://shakha360-327918432563.asia-south1.run.app/exec';
-/* 8.7: the address can be changed in shakha-config.json beside this page */
-var APP_READY = fetch('shakha-config.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) { if (c && /^https:\/\//.test(c.api || '')) APP = c.api; }).catch(function () { });
-(function () {
-  var box = document.getElementById('box');
-  var q = new URLSearchParams(location.search), st = q.get('state') || '', code = q.get('code') || '', er = q.get('error') || '';
-  function show(t, h) { box.innerHTML = '<h1></h1>' + h; box.firstChild.textContent = t; document.title = 'Shakha 360 · ' + t; }
-  /* the link from the email: show what will happen, with the button to continue with Google */
-  var ct = q.get('connect') || '';
-  if (ct && !st) {
-    show('Connect your Google account', '<div class="spin"></div><p>Opening…</p>');
-    APP_READY.then(function () { return fetch(APP + '?gx=1&connect=' + encodeURIComponent(ct), { credentials: 'omit', redirect: 'follow', cache: 'no-store' }); })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (o) { show(o.title || 'Connect your Google account', o.html || ''); })
-      .catch(function () { show('Please try again', '<p>Shakha 360 couldn\'t be reached just now. Check your internet connection and open the link again.</p><p class="btns"><a class="btn" href="' + APP + '?connect=' + encodeURIComponent(ct) + '" target="_top">Open the connect page</a></p>'); });
-    return;
-  }
-  if (!st || !(code || er)) { show('Open the link from your email', '<p>To connect your firm\'s Google account, open the <b>Connect my Google account</b> link in the email from Shakha 360.</p>'); return; }
-  /* the code works only once: take it out of the address bar so a refresh or a shared link can't reuse it */
-  try { history.replaceState(null, '', location.pathname); } catch (e) { }
-  var args = 'state=' + encodeURIComponent(st) + (code ? '&code=' + encodeURIComponent(code) : '') + (er ? '&error=' + encodeURIComponent(er) : '');
-  function fallback() {
-    show('Almost done', '<p>Your browser couldn\'t reach Shakha 360 from this page. Tap the button below to finish connecting.</p>' +
-      '<p class="btns"><a class="btn" href="' + APP + '?' + args + '" target="_top">Finish connecting</a></p>' +
-      '<p class="note">If that shows an error, open the connect link from your email again in a private (incognito) window and sign in only with your firm\'s Google account.</p>');
-  }
-  /* setting up a new firm's folder and sheet took 66 s on 4 Nov 2026, so wait well past that before offering the button */
-  var done = false, t = setTimeout(function () { if (!done) { done = true; fallback(); } }, 180000);
-  APP_READY.then(function () { return fetch(APP + '?gx=1&' + args, { credentials: 'omit', redirect: 'follow', cache: 'no-store' }); })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(function (o) { if (done) return; done = true; clearTimeout(t); show(o.title || 'Done', o.html || ''); })
-    .catch(function () { if (done) return; done = true; clearTimeout(t); fallback(); });
-})();
+var APP="https://shakha360-327918432563.asia-south1.run.app/exec";var APP_READY=fetch("shakha-config.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(c){if(c&&/^https:\/\//.test(c.api||""))APP=c.api}).catch(function(){});(function(){var box=document.getElementById("box");var q=new URLSearchParams(location.search),st=q.get("state")||"",code=q.get("code")||"",er=q.get("error")||"";function show(t2,h){box.innerHTML="<h1></h1>"+h;box.firstChild.textContent=t2;document.title="Shakha 360 · "+t2}var ct=q.get("connect")||"";if(ct&&!st){show("Connect your Google account",'<div class="spin"></div><p>Opening…</p>');APP_READY.then(function(){return fetch(APP+"?gx=1&connect="+encodeURIComponent(ct),{credentials:"omit",redirect:"follow",cache:"no-store"})}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(o){show(o.title||"Connect your Google account",o.html||"")}).catch(function(){show("Please try again",`<p>Shakha 360 couldn't be reached just now. Check your internet connection and open the link again.</p><p class="btns"><a class="btn" href="`+APP+"?connect="+encodeURIComponent(ct)+'" target="_top">Open the connect page</a></p>')});return}if(!st||!(code||er)){show("Open the link from your email","<p>To connect your firm's Google account, open the <b>Connect my Google account</b> link in the email from Shakha 360.</p>");return}try{history.replaceState(null,"",location.pathname)}catch(e){}var args="state="+encodeURIComponent(st)+(code?"&code="+encodeURIComponent(code):"")+(er?"&error="+encodeURIComponent(er):"");function fallback(){show("Almost done",`<p>Your browser couldn't reach Shakha 360 from this page. Tap the button below to finish connecting.</p><p class="btns"><a class="btn" href="`+APP+"?"+args+`" target="_top">Finish connecting</a></p><p class="note">If that shows an error, open the connect link from your email again in a private (incognito) window and sign in only with your firm's Google account.</p>`)}var done=false,t=setTimeout(function(){if(!done){done=true;fallback()}},18e4);APP_READY.then(function(){return fetch(APP+"?gx=1&"+args,{credentials:"omit",redirect:"follow",cache:"no-store"})}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(o){if(done)return;done=true;clearTimeout(t);show(o.title||"Done",o.html||"")}).catch(function(){if(done)return;done=true;clearTimeout(t);fallback()})})();
 </script>
 </body></html>

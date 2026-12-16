@@ -1,14 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<!-- 22 Nov 2026 security: page rules (what this page may load and talk to) and a guard so it can't be shown inside another site's frame -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://shakha360-327918432563.asia-south1.run.app https://*.run.app https://*.shakha360.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
-<script>if (window.top !== window.self) { document.documentElement.style.display = 'none'; try { window.top.location.replace(window.location.href); } catch (e) { } }</script>
+<script>
+if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location.replace(window.location.href)}catch(e){}}
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Accept letter</title><link rel="icon" href="shakha360-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Public+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 <style>
-/* 29 Nov 2026 (owner): the page is the sending firm's own, like the upload page: its letterhead at the top, then the letter asked to be
-   accepted, then three steps (read it, your details, the code from your email). Everything takes the page's tokens (light and dark). */
 body{background:var(--bg)}
 .lh{background:var(--card);border-bottom:1px solid var(--line);box-shadow:inset 0 4px 0 var(--g)}
 .col{max-width:720px;margin:0 auto;padding:0 20px;box-sizing:border-box}
@@ -38,7 +37,6 @@ body{background:var(--bg)}
   .lhMeta{flex-direction:column;gap:6px}.rq .col{padding-top:22px;padding-bottom:16px}.rqF div{padding:7px 10px;font-size:14px}}
 .cx{position:relative;max-width:720px;margin:0 auto;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:22px;padding:24px 24px 18px;box-sizing:border-box;box-shadow:0 1px 2px rgba(13,58,44,.05),0 14px 34px -18px rgba(13,58,44,.22)}
 .cx h1{font-size:20px;margin:0 0 6px;overflow-wrap:anywhere}.cx p{font-size:15px;line-height:1.55;overflow-wrap:anywhere}.mu{font-size:13.5px;color:var(--mu)}
-/* the three steps */
 .stp{display:grid;grid-template-columns:32px 1fr;gap:4px 14px;padding:18px 0;border-top:1px solid var(--line)}.stp:first-of-type{border-top:0;padding-top:4px}
 .stp .n{grid-row:span 2;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:#fff;font:700 15px/1 var(--f-b)}
 .stp h2{font:700 17px/1.3 var(--f-d);margin:5px 0 4px;color:var(--fg)}.stp .bd{min-width:0}
@@ -56,8 +54,6 @@ body{background:var(--bg)}
 .plain{margin-top:24px}.foot2{text-align:center;font-size:13px;color:var(--mu);margin:22px 16px 30px;line-height:1.7;overflow-wrap:anywhere}.foot2 a{color:inherit}.foot2 #sentBy:empty{display:none}.foot2 #sentBy{display:block;color:var(--fg);font-weight:600}
 .code{font-size:22px;letter-spacing:6px;text-align:center}
 @media(max-width:700px){.cx{margin:0 12px;padding:18px 14px 12px;border-radius:18px}.fr{grid-template-columns:1fr}.rw{grid-template-columns:1fr;gap:2px}.rw span{margin-bottom:6px}.stp{grid-template-columns:28px 1fr;gap:4px 10px}.stp .n{width:28px;height:28px;font-size:14px}.bt{width:100%;margin-right:0}}
-/* code boxes: a copy of src/c-codebox.css (10.34.0) */
-/* ===== 10.34.0: code boxes (c-codebox.js). Colours from the page's own tokens, so light and dark both work. ===== */
 .cb-stage{--cb-g:#128A5B;--cb-gbg:#E3F1EA;--cb-bad:#B3261E;--cb-badbg:#FCEDEB;position:relative;width:100%;transition:height .4s cubic-bezier(.2,.8,.2,1)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cb-stage{--cb-g:#3FB984;--cb-gbg:rgba(63,185,132,.16);--cb-bad:#F28B82;--cb-badbg:rgba(242,139,130,.14)}}
 :root[data-theme="dark"] .cb-stage{--cb-g:#3FB984;--cb-gbg:rgba(63,185,132,.16);--cb-bad:#F28B82;--cb-badbg:rgba(242,139,130,.14)}
@@ -87,192 +83,16 @@ body{background:var(--bg)}
 .cb-tile.on{opacity:1;transform:none}.cb-tile.on path{stroke-dashoffset:0}
 @media (prefers-reduced-motion:reduce){.cb-stage,.cb-stage *{animation:none!important;transition:none!important}.cb-tile.on path{stroke-dashoffset:0}}
 .dialog [data-cberr]{text-align:left;margin-top:8px}
-/* end of the code boxes copy */
 </style></head><body>
 <main id="main">
 <header class="lh" id="head" hidden><div class="col" id="headIn"></div></header>
 <section class="rq" id="rq" hidden><div class="col" id="rqIn"></div></section>
 <div class="cx plain" id="box" aria-live="polite"><h1>Opening the letter</h1><div class="spin"></div><noscript><p>This page needs JavaScript. Please open the link in Chrome, Safari, Edge or Firefox.</p></noscript></div>
 <p class="foot2"><span id="sentBy"></span>Powered by <a href="https://www.shakha360.com/" target="_blank" rel="noopener">Shakha 360</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a></p></main>
-<!-- code boxes: a copy of src/c-codebox.js (10.34.0) -->
 <script>
-(function () {
-/* ===== 10.34.0: code boxes =====
-   Every box where a code from an email is typed (and the 8-letter code of Sign In a Computer) is drawn as one box for each character.
-   The real input stays on top of the boxes, unseen: paste, the phone's "code from email" suggestion, Backspace and screen readers work
-   as before, and every screen still reads the input's value as it always did.
-   Checking and the answer animate: the full show (the boxes scatter, settle in two rows, are joined by lines and fold into a tick) only
-   when signing in on a device that has not signed in before; a short fold into a tick everywhere else; nothing moves with reduce motion.
-   website/accept.html carries a copy of this file (the client's Accept Letter page is not part of the app). */
-const CB_SEL='input[autocomplete="one-time-code"],input[data-codebox]';
-const CB_MAP=new WeakMap();
-function cbReduce(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}}
-/* a device that has not signed in before (set by finishLogin after the first sign-in) */
-function cbNewDevice(){try{return localStorage.getItem("bb_signed")!=="1"}catch(e){return false}}
-function cbSleep(ms){return new Promise(r=>setTimeout(r,cbReduce()?Math.min(ms,60):ms))}
-function cbOf(inp){return inp?(CB_MAP.get(inp)||codeBox(inp)):null}
-function codeBox(inp){
-  if(CB_MAP.has(inp))return CB_MAP.get(inp);
-  const pair=inp.dataset.codebox==="pair",n=+inp.dataset.n||(pair||inp.maxLength===8?8:6),split=n===8;
-  const clean=v=>(pair?String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,""):String(v||"").replace(/\D/g,"")).slice(0,n);
-  const NS="http://www.w3.org/2000/svg",st=document.createElement("div");st.className="cb-stage"+(pair?" cb-pair":"");
-  inp.parentNode.insertBefore(st,inp);
-  const links=document.createElementNS(NS,"svg");links.setAttribute("class","cb-links");links.setAttribute("aria-hidden","true");st.appendChild(links);
-  const bx=[];for(let i=0;i<n;i++){const b=document.createElement("div");b.className="cb-bx";b.setAttribute("aria-hidden","true");b.innerHTML='<div class="cb-bi"><span></span></div>';st.appendChild(b);bx.push(b)}
-  const tile=document.createElement("div");tile.className="cb-tile";tile.setAttribute("aria-hidden","true");tile.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';st.appendChild(tile);
-  st.appendChild(inp);inp.classList.add("cb-in");if(pair)inp.setAttribute("inputmode","text");
-  let geo=null,phase="typing",last=0,full=false,H=0;
-  const measure=()=>{const W=st.clientWidth||st.parentNode.clientWidth||300,gap=W<340?6:10,extra=split?(W<340?8:14):0;
-    const s=Math.max(28,Math.min(Math.floor((W-(n-1)*gap-extra)/n),split?50:58));st.style.setProperty("--cb-s",s+"px");geo={W,s,gap,extra}};
-  const rowH=()=>geo.s+8,bigH=()=>Math.round(geo.s*2.6+24);
-  const rowPos=()=>{const g=geo,tw=n*g.s+(n-1)*g.gap+g.extra,x0=Math.max(0,(g.W-tw)/2);return bx.map((b,i)=>({x:x0+i*(g.s+g.gap)+(split&&i>=n/2?g.extra:0),y:4,r:0,k:1}))};
-  const gridPos=h=>{const g=geo,c=n/2,gx=Math.round(g.s*.62),gy=Math.round(g.s*.58),tw=c*g.s+(c-1)*gx,th=2*g.s+gy,x0=(g.W-tw)/2,y0=(h-th)/2;return bx.map((b,i)=>({x:x0+(i%c)*(g.s+gx),y:y0+Math.floor(i/c)*(g.s+gy),r:0,k:1}))};
-  const scatter=h=>{const g=geo;return gridPos(h).map(p=>({x:Math.max(0,Math.min(g.W-g.s,p.x+(Math.random()-.5)*g.s*1.7)),y:Math.max(0,Math.min(h-g.s,p.y+(Math.random()-.5)*g.s)),r:(Math.random()-.5)*38,k:1.05}))};
-  const put=ps=>bx.forEach((b,i)=>{const p=ps[i];b.style.transform=`translate(${p.x}px,${p.y}px) rotate(${p.r}deg) scale(${p.k})`;b.style.opacity=""});
-  const draw=()=>{const v=inp.value;bx.forEach((b,i)=>{const d=v.charAt(i);b.firstChild.firstChild.textContent=d;b.classList.toggle("has",!!d);
-      b.classList.toggle("on",phase==="typing"&&!inp.disabled&&i===Math.min(v.length,n-1)&&document.activeElement===inp);
-      if(d&&i>=last){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}});last=v.length};
-  const row=()=>{measure();H=rowH();st.style.height=H+"px";put(rowPos())};
-  const merge=h=>{const g=geo,cx=g.W/2-g.s/2,cy=h/2-g.s/2;bx.forEach(b=>{b.style.transform=`translate(${cx}px,${cy}px) scale(.55)`;b.style.opacity="0"});links.style.opacity="0"};
-  const lines=(ps,h)=>{const g=geo,cx=g.W/2,cy=h/2;links.innerHTML="";links.style.opacity="";
-    ps.forEach(p=>{const l=document.createElementNS(NS,"line"),x1=p.x+g.s/2,y1=p.y+g.s/2,len=Math.hypot(cx-x1,cy-y1);
-      l.setAttribute("x1",x1);l.setAttribute("y1",y1);l.setAttribute("x2",cx);l.setAttribute("y2",cy);l.style.strokeDasharray=len;l.style.strokeDashoffset=len;links.appendChild(l)});
-    void links.getBoundingClientRect();links.querySelectorAll("line").forEach(l=>{l.style.strokeDashoffset=0})};
-  inp.value=clean(inp.value);let autoT=0,had=inp.value.length;
-  inp.addEventListener("input",()=>{const v=clean(inp.value);if(inp.value!==v)inp.value=v;const typed=v.length-had===1;had=v.length;if(phase!=="typing")return;st.classList.remove("bad");draw();
-    /* the sign-in screens send the code by themselves when the last digit is typed. A code that arrives all at once (pasted, or the
-       phone's "code from email" suggestion) waits for Sign in as before, so a click on Sign in never meets a card that has moved on. */
-    clearTimeout(autoT);
-    if(v.length===n&&typed&&inp.dataset.auto==="1")autoT=setTimeout(()=>{const f=inp.closest("form");if(!f||!inp.isConnected||phase!=="typing"||inp.value.length!==n||f.dataset.busy)return;
-      if(f.requestSubmit)f.requestSubmit();else{const s=f.querySelector('button[type="submit"]');if(s)s.click()}},300)});
-  inp.addEventListener("focus",draw);inp.addEventListener("blur",draw);
-  let rz=0;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(st.isConnected&&phase==="typing")row()},120)});
-  row();draw();
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(st.isConnected&&phase==="typing")row()});
-  const api={n,input:inp,el:st,
-    /* checking: the boxes scatter (full) or glow (short) until ok() or bad() */
-    busy(o){if(phase==="checking")return;full=!!(o&&o.full)&&!cbReduce();phase="checking";inp.readOnly=true;draw();
-      if(full){measure();H=bigH();st.style.height=H+"px";st.classList.add("float");put(scatter(H))}else st.classList.add("pulse")},
-    /* the code was right: fold into a tick; resolves when the tick is drawn */
-    async ok(){if(phase==="done")return;st.classList.remove("pulse");
-      if(full){const gp=gridPos(H);st.classList.remove("float");put(gp);await cbSleep(420);st.classList.add("good");lines(gp,H);await cbSleep(600);merge(H);await cbSleep(340)}
-      else{st.classList.add("good");await cbSleep(260);H=Math.round(geo.s*1.6);st.style.height=H+"px";merge(H);await cbSleep(280)}
-      tile.classList.add("on");phase="done";await cbSleep(500)},
-    /* the code was wrong: back in a row, a red shake, emptied and ready again */
-    async bad(){st.classList.remove("pulse");if(full){st.classList.remove("float");row();await cbSleep(420)}
-      st.classList.add("bad","shake");await cbSleep(450);st.classList.remove("shake");inp.value="";last=0;had=0;inp.readOnly=false;phase="typing";full=false;draw();
-      if(!inp.disabled)try{inp.focus({preventScroll:true})}catch(e){}},
-    /* back to typing without an animation (a check that could not be made) */
-    reset(){st.classList.remove("pulse","float","good","shake");phase="typing";inp.readOnly=false;full=false;row();draw()}};
-  CB_MAP.set(inp,api);return api}
-/* every code input gets its boxes as soon as it is drawn, wherever it is (sign-in, dialogs, My Account, the Shakha Connector) */
-{let cbQ=false;const cbScan=()=>{cbQ=false;document.querySelectorAll(CB_SEL).forEach(i=>{if(!CB_MAP.has(i)&&i.isConnected&&i.parentNode)codeBox(i)})};
-  new MutationObserver(()=>{if(!cbQ){cbQ=true;requestAnimationFrame(cbScan)}}).observe(document.documentElement,{childList:true,subtree:true})}
-window.cbOf = cbOf;
-})();
+(function(){const CB_SEL='input[autocomplete="one-time-code"],input[data-codebox]';const CB_MAP=new WeakMap;function cbReduce(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}}function cbNewDevice(){try{return localStorage.getItem("bb_signed")!=="1"}catch(e){return false}}function cbSleep(ms){return new Promise(r=>setTimeout(r,cbReduce()?Math.min(ms,60):ms))}function cbOf(inp){return inp?CB_MAP.get(inp)||codeBox(inp):null}function codeBox(inp){if(CB_MAP.has(inp))return CB_MAP.get(inp);const pair=inp.dataset.codebox==="pair",n=+inp.dataset.n||(pair||inp.maxLength===8?8:6),split=n===8;const clean=v=>(pair?String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,""):String(v||"").replace(/\D/g,"")).slice(0,n);const NS="http://www.w3.org/2000/svg",st=document.createElement("div");st.className="cb-stage"+(pair?" cb-pair":"");inp.parentNode.insertBefore(st,inp);const links=document.createElementNS(NS,"svg");links.setAttribute("class","cb-links");links.setAttribute("aria-hidden","true");st.appendChild(links);const bx=[];for(let i=0;i<n;i++){const b=document.createElement("div");b.className="cb-bx";b.setAttribute("aria-hidden","true");b.innerHTML='<div class="cb-bi"><span></span></div>';st.appendChild(b);bx.push(b)}const tile=document.createElement("div");tile.className="cb-tile";tile.setAttribute("aria-hidden","true");tile.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';st.appendChild(tile);st.appendChild(inp);inp.classList.add("cb-in");if(pair)inp.setAttribute("inputmode","text");let geo=null,phase="typing",last=0,full=false,H=0;const measure=()=>{const W=st.clientWidth||st.parentNode.clientWidth||300,gap=W<340?6:10,extra=split?W<340?8:14:0;const s=Math.max(28,Math.min(Math.floor((W-(n-1)*gap-extra)/n),split?50:58));st.style.setProperty("--cb-s",s+"px");geo={W,s,gap,extra}};const rowH=()=>geo.s+8,bigH=()=>Math.round(geo.s*2.6+24);const rowPos=()=>{const g=geo,tw=n*g.s+(n-1)*g.gap+g.extra,x0=Math.max(0,(g.W-tw)/2);return bx.map((b,i)=>({x:x0+i*(g.s+g.gap)+(split&&i>=n/2?g.extra:0),y:4,r:0,k:1}))};const gridPos=h=>{const g=geo,c=n/2,gx=Math.round(g.s*.62),gy=Math.round(g.s*.58),tw=c*g.s+(c-1)*gx,th=2*g.s+gy,x0=(g.W-tw)/2,y0=(h-th)/2;return bx.map((b,i)=>({x:x0+i%c*(g.s+gx),y:y0+Math.floor(i/c)*(g.s+gy),r:0,k:1}))};const scatter=h=>{const g=geo;return gridPos(h).map(p=>({x:Math.max(0,Math.min(g.W-g.s,p.x+(Math.random()-.5)*g.s*1.7)),y:Math.max(0,Math.min(h-g.s,p.y+(Math.random()-.5)*g.s)),r:(Math.random()-.5)*38,k:1.05}))};const put=ps=>bx.forEach((b,i)=>{const p=ps[i];b.style.transform=`translate(${p.x}px,${p.y}px) rotate(${p.r}deg) scale(${p.k})`;b.style.opacity=""});const draw=()=>{const v=inp.value;bx.forEach((b,i)=>{const d=v.charAt(i);b.firstChild.firstChild.textContent=d;b.classList.toggle("has",!!d);b.classList.toggle("on",phase==="typing"&&!inp.disabled&&i===Math.min(v.length,n-1)&&document.activeElement===inp);if(d&&i>=last){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}});last=v.length};const row=()=>{measure();H=rowH();st.style.height=H+"px";put(rowPos())};const merge=h=>{const g=geo,cx=g.W/2-g.s/2,cy=h/2-g.s/2;bx.forEach(b=>{b.style.transform=`translate(${cx}px,${cy}px) scale(.55)`;b.style.opacity="0"});links.style.opacity="0"};const lines=(ps,h)=>{const g=geo,cx=g.W/2,cy=h/2;links.innerHTML="";links.style.opacity="";ps.forEach(p=>{const l=document.createElementNS(NS,"line"),x1=p.x+g.s/2,y1=p.y+g.s/2,len=Math.hypot(cx-x1,cy-y1);l.setAttribute("x1",x1);l.setAttribute("y1",y1);l.setAttribute("x2",cx);l.setAttribute("y2",cy);l.style.strokeDasharray=len;l.style.strokeDashoffset=len;links.appendChild(l)});void links.getBoundingClientRect();links.querySelectorAll("line").forEach(l=>{l.style.strokeDashoffset=0})};inp.value=clean(inp.value);let autoT=0,had=inp.value.length;inp.addEventListener("input",()=>{const v=clean(inp.value);if(inp.value!==v)inp.value=v;const typed=v.length-had===1;had=v.length;if(phase!=="typing")return;st.classList.remove("bad");draw();clearTimeout(autoT);if(v.length===n&&typed&&inp.dataset.auto==="1")autoT=setTimeout(()=>{const f=inp.closest("form");if(!f||!inp.isConnected||phase!=="typing"||inp.value.length!==n||f.dataset.busy)return;if(f.requestSubmit)f.requestSubmit();else{const s=f.querySelector('button[type="submit"]');if(s)s.click()}},300)});inp.addEventListener("focus",draw);inp.addEventListener("blur",draw);let rz=0;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(st.isConnected&&phase==="typing")row()},120)});row();draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(st.isConnected&&phase==="typing")row()});const api={n,input:inp,el:st,busy(o){if(phase==="checking")return;full=!!(o&&o.full)&&!cbReduce();phase="checking";inp.readOnly=true;draw();if(full){measure();H=bigH();st.style.height=H+"px";st.classList.add("float");put(scatter(H))}else st.classList.add("pulse")},async ok(){if(phase==="done")return;st.classList.remove("pulse");if(full){const gp=gridPos(H);st.classList.remove("float");put(gp);await cbSleep(420);st.classList.add("good");lines(gp,H);await cbSleep(600);merge(H);await cbSleep(340)}else{st.classList.add("good");await cbSleep(260);H=Math.round(geo.s*1.6);st.style.height=H+"px";merge(H);await cbSleep(280)}tile.classList.add("on");phase="done";await cbSleep(500)},async bad(){st.classList.remove("pulse");if(full){st.classList.remove("float");row();await cbSleep(420)}st.classList.add("bad","shake");await cbSleep(450);st.classList.remove("shake");inp.value="";last=0;had=0;inp.readOnly=false;phase="typing";full=false;draw();if(!inp.disabled)try{inp.focus({preventScroll:true})}catch(e){}},reset(){st.classList.remove("pulse","float","good","shake");phase="typing";inp.readOnly=false;full=false;row();draw()}};CB_MAP.set(inp,api);return api}{let cbQ=false;const cbScan=()=>{cbQ=false;document.querySelectorAll(CB_SEL).forEach(i=>{if(!CB_MAP.has(i)&&i.isConnected&&i.parentNode)codeBox(i)})};new MutationObserver(()=>{if(!cbQ){cbQ=true;requestAnimationFrame(cbScan)}}).observe(document.documentElement,{childList:true,subtree:true})}window.cbOf=cbOf})();
 </script>
-<!-- end of the code boxes copy -->
 <script>
-/* Shakha 360 web app address (the same one as connect.html and upload.html) */
-var APP = 'https://shakha360-327918432563.asia-south1.run.app/exec';
-/* 10.29.0: opened from a test server on this computer, the page talks to that server, never to the live one */
-if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) APP = location.origin + '/exec';
-var APP_READY = fetch('shakha-config.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) { if (c && /^https:\/\//.test(c.api || '') && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) APP = c.api; }).catch(function () { });
-(function () {
-  var q = new URLSearchParams(location.search), K = { f: q.get('f') || '', d: q.get('d') || '', t: q.get('t') || '' };
-  var box = document.getElementById('box'), head = document.getElementById('head'), headIn = document.getElementById('headIn'), rq = document.getElementById('rq'), rqIn = document.getElementById('rqIn'), sentBy = document.getElementById('sentBy'), info = null, pdfUrl = '';
-  /* everything shown here is set as text, never as page code */
-  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function ico(d) { var x = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); x.setAttribute('viewBox', '0 0 24 24'); x.setAttribute('aria-hidden', 'true'); d.split('|').forEach(function (dd) { var p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', dd); x.appendChild(p); }); return x; }
-  function fail(t, m) { head.hidden = true; rq.hidden = true; sentBy.textContent = ''; box.className = 'cx plain'; box.textContent = ''; box.appendChild(el('h1', '', t)); box.appendChild(el('p', '', m)); }
-  function post(o) { var b = {}; for (var k in K) b[k] = K[k]; for (var j in o) b[j] = o[j];
-    return APP_READY.then(function () { return fetch(window.SHAKHA_APP || APP, { method: 'POST', credentials: 'omit', redirect: 'follow', cache: 'no-store', body: JSON.stringify(b) }); }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
-  function row(host, k, v, cls) { if (!v) return; host.appendChild(el('b', '', k)); host.appendChild(el('span', cls || '', v)); }
-  function field(host, id, label, val, ph) { var d = el('div', 'fl'), l = el('label', '', label), i = el('input'); l.htmlFor = id; i.id = id; i.value = val || ''; if (ph) i.placeholder = ph; i.autocomplete = 'off'; d.appendChild(l); d.appendChild(i); host.appendChild(d); return i; }
-  function btn(cls, txt, d) { var b = el('button', cls); b.type = 'button'; if (d) b.appendChild(ico(d)); var s = el('span', '', txt); b.appendChild(s); b._t = s; return b; }
-  var I_DOC = 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z|M14 3v5h5|M9 13h6M9 17h4';
-  /* the letterhead: the firm that sent the letter (the same as the upload page) */
-  function letterhead(o) { headIn.textContent = '';
-    /* 29 Nov 2026 (owner): the firm's own colour (Invoice Design) for the letterhead's line, the initials and the buttons */
-    if (/^#[0-9a-f]{6}$/i.test((o.brand || {}).accent || '')) { document.documentElement.style.setProperty('--g', o.brand.accent); document.documentElement.style.setProperty('--brand', o.brand.accent); if (!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.style.setProperty('--link', o.brand.accent); }
-    var B = o.brand || {}, top = el('div', 'lhTop'), lg = el('span', 'lhLogo');
-    function mono() { var w = String(o.firm || '').replace(/^\s*m\/s\.?\s*/i, '').split(/[\s.&,]+/).filter(function (x) { return x && !/^(and|co|llp|ltd|pvt|the)$/i.test(x); }); var t = ((w[0] || '').charAt(0) + (w[1] || '').charAt(0)).toUpperCase(); lg.className = 'lhLogo mono'; lg.textContent = t || '•'; lg.setAttribute('aria-hidden', 'true'); }
-    if (typeof B.logo === 'string' && /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(B.logo)) { var im = new Image(); im.alt = o.firm + ' logo'; im.onerror = function () { lg.textContent = ''; mono(); }; im.src = B.logo; lg.appendChild(im); } else mono();
-    var nm = el('div', 'lhName'); nm.appendChild(el('b', '', o.firm)); if (o.tagline) nm.appendChild(el('span', '', o.tagline));
-    var sf = el('span', 'lhSafe'); sf.appendChild(ico('M6 11V8a6 6 0 0 1 12 0v3|M5 11h14v10H5z')); sf.appendChild(el('span', '', 'Private link')); sf.title = 'Only someone with this link can open this letter';
-    top.appendChild(lg); top.appendChild(nm); top.appendChild(sf); headIn.appendChild(top);
-    var meta = el('div', 'lhMeta'), T = function (x) { return typeof x === 'string' ? x.trim().slice(0, 240) : ''; };
-    function bit(d, txt, href) { var e = el(href ? 'a' : 'span'); if (href) { e.href = href; if (/^https:/.test(href)) { e.target = '_blank'; e.rel = 'noopener noreferrer'; } } e.appendChild(ico(d)); e.appendChild(el('span', '', txt)); meta.appendChild(e); }
-    if (T(B.addr)) { var ad = el('span', 'lhAdr'); ad.appendChild(ico('M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z|M12 12.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2z')); ad.appendChild(el('span', '', T(B.addr))); nm.appendChild(ad); }
-    var ph = T(B.phone); if (ph) bit('M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.2 2 2 0 0 1 6.5 3z', ph, /^[+\d][\d\s()-]{5,22}$/.test(ph) ? 'tel:' + ph.replace(/[^\d+]/g, '') : '');
-    var em = T(B.email); if (/^[^@\s<>"']+@[^@\s<>"']+\.[^@\s<>"']+$/.test(em)) bit('M3 6h18v12H3z|M3.5 6.5l8.5 6.5 8.5-6.5', em, 'mailto:' + em);
-    var wb = T(B.web).replace(/^https?:\/\//i, '').replace(/\/+$/, ''); if (/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(\/[^\s"'<>]*)?$/i.test(wb)) bit('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M3 12h18|M12 3c2.5 2.7 2.5 15.3 0 18|M12 3c-2.5 2.7-2.5 15.3 0 18', wb, 'https://' + wb);
-    if (meta.children.length) headIn.appendChild(meta);
-    head.hidden = false; sentBy.textContent = 'This letter was sent to you by ' + o.firm + (o.office ? ', ' + o.office : '') + '.'; }
-  /* the band under the letterhead: which letter, for whom, of what date */
-  function band(o, kicker) { rqIn.textContent = ''; rq.hidden = false;
-    rqIn.appendChild(el('p', 'rqK', kicker)); rqIn.appendChild(el('h1', '', (o.title || 'Engagement Letter') + ' for FY ' + (o.fyPlain || o.fy)));
-    var facts = el('dl', 'rqF'); function fact(d, k, v) { if (!v) return; var r = el('div'); r.appendChild(ico(d)); r.appendChild(el('dt', '', k)); r.appendChild(el('dd', '', v)); facts.appendChild(r); }
-    fact('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z|M4.5 20.5a7.5 7.5 0 0 1 15 0', 'For', o.client);
-    fact('M4 6h16v15H4z|M4 10.5h16|M8.5 3.5v4|M15.5 3.5v4', 'Dated', o.date);
-    rqIn.appendChild(facts); }
-  function openPdf(b, note) {
-    if (pdfUrl) { window.open(pdfUrl, '_blank'); return; }
-    b.disabled = true; note.textContent = 'Getting the letter…'; note.className = 'ln';
-    post({ ac: 'pdf' }).then(function (j) { b.disabled = false; if (!j.ok) { note.textContent = j.error || 'Please try again.'; note.className = 'ln bad'; return; }
-      var bin = atob(j.base64), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-      pdfUrl = URL.createObjectURL(new Blob([u], { type: 'application/pdf' })); note.textContent = ''; b._t.textContent = 'Open the Letter Again';
-      var a = el('a', 'bt sec'); a.appendChild(ico('M12 4v12m0 0-5-5m5 5 5-5|M4 20h16')); a.appendChild(el('span', '', 'Download the Letter')); a.href = pdfUrl; a.download = j.name || 'Engagement letter.pdf'; b.after(a); window.open(pdfUrl, '_blank');
-    }, function () { b.disabled = false; note.textContent = 'Shakha 360 couldn\'t be reached just now. Please try again.'; note.className = 'ln bad'; });
-  }
-  function step(n, title) { var s = el('section', 'stp'); s.appendChild(el('span', 'n', String(n))); s.appendChild(el('h2', '', title)); var bd = el('div', 'bd'); s.appendChild(bd); box.appendChild(s); return bd; }
-  function done(o) {
-    document.title = (info.title || 'Engagement Letter') + ' Accepted · ' + info.firm; box.className = 'cx'; box.textContent = ''; band(info, 'Accepted');
-    /* the copy read before accepting is dropped: the letter opened from here is the signed and accepted one */
-    if (pdfUrl) { try { URL.revokeObjectURL(pdfUrl); } catch (e) {} pdfUrl = ''; }
-    var ok = el('div', 'ok-box'); ok.appendChild(ico('M20 6 9 17l-5-5')); var ow = el('div'); ow.appendChild(el('b', '', 'Thank you. The letter is accepted.'));
-    ow.appendChild(el('span', 'mu', o.mailed === false ? 'The confirmation email could not be sent just now; the firm has the acceptance on record.' : 'A confirmation with the letter attached has been emailed to ' + info.to + ' and to the firm.')); ok.appendChild(ow); box.appendChild(ok);
-    var r = el('div', 'rw'); row(r, 'Letter', (info.title || 'Engagement Letter') + ', FY ' + (info.fyPlain || info.fy) + ', dated ' + info.date); row(r, 'Firm', info.firm + (info.office ? ', ' + info.office : '')); row(r, 'Client', info.client);
-    row(r, 'Accepted by', (o.name || info.name) + (o.designation || info.designation ? ', ' + (o.designation || info.designation) : '')); row(r, 'On', o.at || info.at); row(r, 'Reference', o.ref || info.ref); row(r, 'SHA-256 of the letter', info.hash, 'hs'); box.appendChild(r);
-    box.appendChild(el('p', 'mu', 'Keep the confirmation with the letter. The SHA-256 above lets anyone check that the letter has not changed.'));
-    var b = btn('bt sec', 'Open the Accepted Letter', I_DOC), note = el('div', 'ln'); b.onclick = function () { openPdf(b, note); }; box.appendChild(b); box.appendChild(note);
-  }
-  function draw(o) {
-    info = o; document.title = 'Accept ' + (o.title || 'Engagement Letter') + ' · ' + o.firm; letterhead(o);
-    if (o.status === 'accepted') return done({});
-    box.className = 'cx'; box.textContent = ''; band(o, 'Please read and accept');
-    var s1 = step(1, 'Read the letter');
-    s1.appendChild(el('p', 'mu', o.firm + (o.office ? ', ' + o.office : '') + ' asks ' + o.client + ' to read and accept its ' + (o.what || 'engagement letter') + ', which sets out the scope of its work, the responsibilities of each side and its fees.'));
-    var rb = btn('bt', 'Read the Letter (PDF)', I_DOC), note = el('div', 'ln'); rb.onclick = function () { openPdf(rb, note); }; s1.appendChild(rb); s1.appendChild(note);
-    var s2 = step(2, 'Your details'), fr = el('div', 'fr'); s2.appendChild(fr);
-    var nm = field(fr, 'nm', 'Your name', '', 'As it should appear on the letter'); nm.autocomplete = 'name';
-    /* 29 Nov 2026 (owner): the designation is asked of everyone, filled in from the client's kind (Proprietor for a business) and changeable;
-       a person with no business may leave it empty */
-    var ds = field(fr, 'ds', 'Your designation' + (o.individual ? ' (optional)' : ''), o.desig || '', 'Director, Partner, Proprietor…');
-    var idn = o.idLabel ? field(fr, 'idn', 'Your ' + o.idLabel + ' (optional)', '', '8 digits') : null;
-    var s3 = step(3, 'Confirm with the code from your email');
-    s3.appendChild(el('p', 'mu', 'A 6-digit code will be emailed to ' + o.to + ', the address the firm has for you. Accepting here has the same effect as signing and returning the letter.'));
-    var cb = btn('bt sec', 'Email Me the Code', 'M3 6h18v12H3z|M3.5 6.5l8.5 6.5 8.5-6.5'), cn = el('div', 'ln'); s3.appendChild(cb); s3.appendChild(cn);
-    var cd = field(s3, 'cd', 'Code from the email', '', '6 digits'); cd.inputMode = 'numeric'; cd.maxLength = 6; cd.className = 'code'; cd.autocomplete = 'one-time-code';
-    var ab = btn('bt', 'Accept the Letter', 'M20 6 9 17l-5-5'), an = el('div', 'ln'); s3.appendChild(ab); s3.appendChild(an);
-    s3.appendChild(el('p', 'mu', 'By accepting, you confirm that you are authorised to do so for ' + o.client + '. The time, the device used and the address the code was sent to are kept with the letter.'));
-    cb.onclick = function () { cb.disabled = true; cn.textContent = 'Sending…'; cn.className = 'ln';
-      post({ ac: 'code' }).then(function (j) { cb.disabled = false; if (!j.ok) { cn.textContent = j.error || 'Please try again.'; cn.className = 'ln bad'; return; } cn.textContent = 'Sent to ' + j.to + '. It works for 10 minutes; check the spam folder too.'; cn.className = 'ln ok'; cd.focus(); },
-        function () { cb.disabled = false; cn.textContent = 'Shakha 360 couldn\'t be reached just now. Please try again.'; cn.className = 'ln bad'; }); };
-    ab.onclick = function () { an.className = 'ln bad';
-      if (!nm.value.trim()) { an.textContent = 'Please type your name.'; nm.focus(); return; } if (!o.individual && !ds.value.trim()) { an.textContent = 'Please type your designation.'; ds.focus(); return; }
-      if (!/^\d{6}$/.test(cd.value.trim())) { an.textContent = 'Type the 6-digit code from your email.'; cd.focus(); return; }
-      ab.disabled = true; an.textContent = 'Accepting…'; an.className = 'ln';
-      /* 10.34.0: the code boxes show the check: a tick when the code is right, a red shake when it is wrong */
-      var cbx = window.cbOf ? window.cbOf(cd) : null, code = cd.value.trim(); if (cbx) cbx.busy();
-      post({ ac: 'accept', name: nm.value.trim(), desig: ds.value.trim(), idno: idn ? idn.value.trim() : '', code: code, ua: navigator.userAgent }).then(function (j) {
-          if (!j.ok) { return (cbx ? cbx.bad() : Promise.resolve()).then(function () { ab.disabled = false; an.textContent = j.error || 'Please try again.'; an.className = 'ln bad'; }); }
-          info.name = j.name; info.designation = ds.value.trim(); return (cbx ? cbx.ok() : Promise.resolve()).then(function () { done(j); }); },
-        function () { if (cbx) cbx.reset(); ab.disabled = false; an.textContent = 'Shakha 360 couldn\'t be reached just now. Please try again.'; an.className = 'ln bad'; }); };
-  }
-  if (!K.f || !K.d || !K.t) return fail('Open the link from your email', 'Please open this page from the link the firm sent you.');
-  post({ ac: 'info' }).then(function (o) { if (!o.ok) return fail('This link can\'t be used', o.error || 'Please ask the firm for a new one.'); draw(o); })
-    .catch(function () { fail('Please try again', 'Shakha 360 couldn\'t be reached just now. Check your internet connection and open the link again.'); });
-})();
+var APP="https://shakha360-327918432563.asia-south1.run.app/exec";if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))APP=location.origin+"/exec";var APP_READY=fetch("shakha-config.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(c){if(c&&/^https:\/\//.test(c.api||"")&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))APP=c.api}).catch(function(){});(function(){var q=new URLSearchParams(location.search),K={f:q.get("f")||"",d:q.get("d")||"",t:q.get("t")||""};var box=document.getElementById("box"),head=document.getElementById("head"),headIn=document.getElementById("headIn"),rq=document.getElementById("rq"),rqIn=document.getElementById("rqIn"),sentBy=document.getElementById("sentBy"),info=null,pdfUrl="";function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}function ico(d){var x=document.createElementNS("http://www.w3.org/2000/svg","svg");x.setAttribute("viewBox","0 0 24 24");x.setAttribute("aria-hidden","true");d.split("|").forEach(function(dd){var p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",dd);x.appendChild(p)});return x}function fail(t,m){head.hidden=true;rq.hidden=true;sentBy.textContent="";box.className="cx plain";box.textContent="";box.appendChild(el("h1","",t));box.appendChild(el("p","",m))}function post(o){var b={};for(var k in K)b[k]=K[k];for(var j in o)b[j]=o[j];return APP_READY.then(function(){return fetch(window.SHAKHA_APP||APP,{method:"POST",credentials:"omit",redirect:"follow",cache:"no-store",body:JSON.stringify(b)})}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}function row(host,k,v,cls){if(!v)return;host.appendChild(el("b","",k));host.appendChild(el("span",cls||"",v))}function field(host,id,label,val,ph){var d=el("div","fl"),l=el("label","",label),i=el("input");l.htmlFor=id;i.id=id;i.value=val||"";if(ph)i.placeholder=ph;i.autocomplete="off";d.appendChild(l);d.appendChild(i);host.appendChild(d);return i}function btn(cls,txt,d){var b=el("button",cls);b.type="button";if(d)b.appendChild(ico(d));var s=el("span","",txt);b.appendChild(s);b._t=s;return b}var I_DOC="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z|M14 3v5h5|M9 13h6M9 17h4";function letterhead(o){headIn.textContent="";if(/^#[0-9a-f]{6}$/i.test((o.brand||{}).accent||"")){document.documentElement.style.setProperty("--g",o.brand.accent);document.documentElement.style.setProperty("--brand",o.brand.accent);if(!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.style.setProperty("--link",o.brand.accent)}var B=o.brand||{},top=el("div","lhTop"),lg=el("span","lhLogo");function mono(){var w=String(o.firm||"").replace(/^\s*m\/s\.?\s*/i,"").split(/[\s.&,]+/).filter(function(x){return x&&!/^(and|co|llp|ltd|pvt|the)$/i.test(x)});var t=((w[0]||"").charAt(0)+(w[1]||"").charAt(0)).toUpperCase();lg.className="lhLogo mono";lg.textContent=t||"•";lg.setAttribute("aria-hidden","true")}if(typeof B.logo==="string"&&/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(B.logo)){var im=new Image;im.alt=o.firm+" logo";im.onerror=function(){lg.textContent="";mono()};im.src=B.logo;lg.appendChild(im)}else mono();var nm=el("div","lhName");nm.appendChild(el("b","",o.firm));if(o.tagline)nm.appendChild(el("span","",o.tagline));var sf=el("span","lhSafe");sf.appendChild(ico("M6 11V8a6 6 0 0 1 12 0v3|M5 11h14v10H5z"));sf.appendChild(el("span","","Private link"));sf.title="Only someone with this link can open this letter";top.appendChild(lg);top.appendChild(nm);top.appendChild(sf);headIn.appendChild(top);var meta=el("div","lhMeta"),T=function(x){return typeof x==="string"?x.trim().slice(0,240):""};function bit(d,txt,href){var e=el(href?"a":"span");if(href){e.href=href;if(/^https:/.test(href)){e.target="_blank";e.rel="noopener noreferrer"}}e.appendChild(ico(d));e.appendChild(el("span","",txt));meta.appendChild(e)}if(T(B.addr)){var ad=el("span","lhAdr");ad.appendChild(ico("M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z|M12 12.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2z"));ad.appendChild(el("span","",T(B.addr)));nm.appendChild(ad)}var ph=T(B.phone);if(ph)bit("M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.2 2 2 0 0 1 6.5 3z",ph,/^[+\d][\d\s()-]{5,22}$/.test(ph)?"tel:"+ph.replace(/[^\d+]/g,""):"");var em=T(B.email);if(/^[^@\s<>"']+@[^@\s<>"']+\.[^@\s<>"']+$/.test(em))bit("M3 6h18v12H3z|M3.5 6.5l8.5 6.5 8.5-6.5",em,"mailto:"+em);var wb=T(B.web).replace(/^https?:\/\//i,"").replace(/\/+$/,"");if(/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(\/[^\s"'<>]*)?$/i.test(wb))bit("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M3 12h18|M12 3c2.5 2.7 2.5 15.3 0 18|M12 3c-2.5 2.7-2.5 15.3 0 18",wb,"https://"+wb);if(meta.children.length)headIn.appendChild(meta);head.hidden=false;sentBy.textContent="This letter was sent to you by "+o.firm+(o.office?", "+o.office:"")+"."}function band(o,kicker){rqIn.textContent="";rq.hidden=false;rqIn.appendChild(el("p","rqK",kicker));rqIn.appendChild(el("h1","",(o.title||"Engagement Letter")+" for FY "+(o.fyPlain||o.fy)));var facts=el("dl","rqF");function fact(d,k,v){if(!v)return;var r=el("div");r.appendChild(ico(d));r.appendChild(el("dt","",k));r.appendChild(el("dd","",v));facts.appendChild(r)}fact("M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z|M4.5 20.5a7.5 7.5 0 0 1 15 0","For",o.client);fact("M4 6h16v15H4z|M4 10.5h16|M8.5 3.5v4|M15.5 3.5v4","Dated",o.date);rqIn.appendChild(facts)}function openPdf(b,note){if(pdfUrl){window.open(pdfUrl,"_blank");return}b.disabled=true;note.textContent="Getting the letter…";note.className="ln";post({ac:"pdf"}).then(function(j){b.disabled=false;if(!j.ok){note.textContent=j.error||"Please try again.";note.className="ln bad";return}var bin=atob(j.base64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);pdfUrl=URL.createObjectURL(new Blob([u],{type:"application/pdf"}));note.textContent="";b._t.textContent="Open the Letter Again";var a=el("a","bt sec");a.appendChild(ico("M12 4v12m0 0-5-5m5 5 5-5|M4 20h16"));a.appendChild(el("span","","Download the Letter"));a.href=pdfUrl;a.download=j.name||"Engagement letter.pdf";b.after(a);window.open(pdfUrl,"_blank")},function(){b.disabled=false;note.textContent="Shakha 360 couldn't be reached just now. Please try again.";note.className="ln bad"})}function step(n,title){var s=el("section","stp");s.appendChild(el("span","n",String(n)));s.appendChild(el("h2","",title));var bd=el("div","bd");s.appendChild(bd);box.appendChild(s);return bd}function done(o){document.title=(info.title||"Engagement Letter")+" Accepted · "+info.firm;box.className="cx";box.textContent="";band(info,"Accepted");if(pdfUrl){try{URL.revokeObjectURL(pdfUrl)}catch(e){}pdfUrl=""}var ok=el("div","ok-box");ok.appendChild(ico("M20 6 9 17l-5-5"));var ow=el("div");ow.appendChild(el("b","","Thank you. The letter is accepted."));ow.appendChild(el("span","mu",o.mailed===false?"The confirmation email could not be sent just now; the firm has the acceptance on record.":"A confirmation with the letter attached has been emailed to "+info.to+" and to the firm."));ok.appendChild(ow);box.appendChild(ok);var r=el("div","rw");row(r,"Letter",(info.title||"Engagement Letter")+", FY "+(info.fyPlain||info.fy)+", dated "+info.date);row(r,"Firm",info.firm+(info.office?", "+info.office:""));row(r,"Client",info.client);row(r,"Accepted by",(o.name||info.name)+(o.designation||info.designation?", "+(o.designation||info.designation):""));row(r,"On",o.at||info.at);row(r,"Reference",o.ref||info.ref);row(r,"SHA-256 of the letter",info.hash,"hs");box.appendChild(r);box.appendChild(el("p","mu","Keep the confirmation with the letter. The SHA-256 above lets anyone check that the letter has not changed."));var b=btn("bt sec","Open the Accepted Letter",I_DOC),note=el("div","ln");b.onclick=function(){openPdf(b,note)};box.appendChild(b);box.appendChild(note)}function draw(o){info=o;document.title="Accept "+(o.title||"Engagement Letter")+" · "+o.firm;letterhead(o);if(o.status==="accepted")return done({});box.className="cx";box.textContent="";band(o,"Please read and accept");var s1=step(1,"Read the letter");s1.appendChild(el("p","mu",o.firm+(o.office?", "+o.office:"")+" asks "+o.client+" to read and accept its "+(o.what||"engagement letter")+", which sets out the scope of its work, the responsibilities of each side and its fees."));var rb=btn("bt","Read the Letter (PDF)",I_DOC),note=el("div","ln");rb.onclick=function(){openPdf(rb,note)};s1.appendChild(rb);s1.appendChild(note);var s2=step(2,"Your details"),fr=el("div","fr");s2.appendChild(fr);var nm=field(fr,"nm","Your name","","As it should appear on the letter");nm.autocomplete="name";var ds=field(fr,"ds","Your designation"+(o.individual?" (optional)":""),o.desig||"","Director, Partner, Proprietor…");var idn=o.idLabel?field(fr,"idn","Your "+o.idLabel+" (optional)","","8 digits"):null;var s3=step(3,"Confirm with the code from your email");s3.appendChild(el("p","mu","A 6-digit code will be emailed to "+o.to+", the address the firm has for you. Accepting here has the same effect as signing and returning the letter."));var cb=btn("bt sec","Email Me the Code","M3 6h18v12H3z|M3.5 6.5l8.5 6.5 8.5-6.5"),cn=el("div","ln");s3.appendChild(cb);s3.appendChild(cn);var cd=field(s3,"cd","Code from the email","","6 digits");cd.inputMode="numeric";cd.maxLength=6;cd.className="code";cd.autocomplete="one-time-code";var ab=btn("bt","Accept the Letter","M20 6 9 17l-5-5"),an=el("div","ln");s3.appendChild(ab);s3.appendChild(an);s3.appendChild(el("p","mu","By accepting, you confirm that you are authorised to do so for "+o.client+". The time, the device used and the address the code was sent to are kept with the letter."));cb.onclick=function(){cb.disabled=true;cn.textContent="Sending…";cn.className="ln";post({ac:"code"}).then(function(j){cb.disabled=false;if(!j.ok){cn.textContent=j.error||"Please try again.";cn.className="ln bad";return}cn.textContent="Sent to "+j.to+". It works for 10 minutes; check the spam folder too.";cn.className="ln ok";cd.focus()},function(){cb.disabled=false;cn.textContent="Shakha 360 couldn't be reached just now. Please try again.";cn.className="ln bad"})};ab.onclick=function(){an.className="ln bad";if(!nm.value.trim()){an.textContent="Please type your name.";nm.focus();return}if(!o.individual&&!ds.value.trim()){an.textContent="Please type your designation.";ds.focus();return}if(!/^\d{6}$/.test(cd.value.trim())){an.textContent="Type the 6-digit code from your email.";cd.focus();return}ab.disabled=true;an.textContent="Accepting…";an.className="ln";var cbx=window.cbOf?window.cbOf(cd):null,code=cd.value.trim();if(cbx)cbx.busy();post({ac:"accept",name:nm.value.trim(),desig:ds.value.trim(),idno:idn?idn.value.trim():"",code,ua:navigator.userAgent}).then(function(j){if(!j.ok){return(cbx?cbx.bad():Promise.resolve()).then(function(){ab.disabled=false;an.textContent=j.error||"Please try again.";an.className="ln bad"})}info.name=j.name;info.designation=ds.value.trim();return(cbx?cbx.ok():Promise.resolve()).then(function(){done(j)})},function(){if(cbx)cbx.reset();ab.disabled=false;an.textContent="Shakha 360 couldn't be reached just now. Please try again.";an.className="ln bad"})}}if(!K.f||!K.d||!K.t)return fail("Open the link from your email","Please open this page from the link the firm sent you.");post({ac:"info"}).then(function(o){if(!o.ok)return fail("This link can't be used",o.error||"Please ask the firm for a new one.");draw(o)}).catch(function(){fail("Please try again","Shakha 360 couldn't be reached just now. Check your internet connection and open the link again.")})})();
 </script>
 </body></html>
