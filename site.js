@@ -137,4 +137,19 @@
  var toc=$$('.toc ol a');
  if(toc.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)toc.forEach(function(a){if(a.getAttribute('href')==='#'+x.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})})},{rootMargin:'-90px 0px -65% 0px'});
   $$('.doc h2[id]').forEach(function(h){io.observe(h)})}
+
+ /* Sakhi's page: one command at a time. It goes round once by itself and stops at the first touch. */
+ var sks=$('sks');
+ if(sks){var qs=$$('.skq',sks),tbs=$$('.skt button',sks),tm=[],auto=!reduce,at=0;
+  var stop=function(){tm.forEach(clearTimeout);tm=[]},wait=function(ms,fn){tm.push(setTimeout(fn,ms))};
+  var rest=function(q){q.classList.remove('typing','busy','sent','press');q.querySelector('.skw').textContent=q.querySelector('.skr').textContent};
+  var play=function(i,focus){stop();at=i;qs.forEach(function(x,n){rest(x);x.classList.remove('done');x.classList.toggle('on',n===i)});
+   tbs.forEach(function(x,n){x.setAttribute('aria-selected',n===i);x.tabIndex=n===i?0:-1});if(focus)tbs[i].focus();if(reduce)return;
+   var q=qs[i],w=q.querySelector('.skw'),t=q.querySelector('.skr').textContent,n=0,step=Math.min(34,1300/t.length);w.textContent='';q.classList.add('typing');
+   var key=function(){w.textContent=t.slice(0,++n);if(n<t.length)wait(step,key);else wait(220,function(){q.classList.remove('typing');q.classList.add('busy','sent');wait(160,function(){q.classList.remove('sent')});
+     wait(460,function(){q.classList.remove('busy');if(q.querySelector('.skb'))wait(1300,function(){q.classList.add('press');wait(160,function(){q.classList.remove('press');q.classList.add('done')})});
+      if(auto)wait(3400,function(){if(at<qs.length-1)play(at+1);else{auto=false;play(0)}})})})};wait(180,key)};
+  tbs.forEach(function(b,i){b.addEventListener('click',function(){auto=false;play(i)});
+   b.addEventListener('keydown',function(e){var g=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(g){e.preventDefault();auto=false;play((i+g+tbs.length)%tbs.length,true)}})});
+  if(!reduce&&'IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)play(at);else{stop();rest(qs[at])}})},{threshold:.35}).observe(sks)}
 })();
