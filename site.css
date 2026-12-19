@@ -1,4 +1,3 @@
- 
 :root{
   --bg:#FFFFFF;--bg2:#F7F5EF;--card:#FFFFFF;--card2:#FBFAF7;--ink:#0D1A14;--mu:#52625A;--line:#D9E3DC;--line2:#C5D3CA;
   --brand:#0C7A56;--brand-h:#0A6748;--link:#0A6B4B;--soft:#DCF1E6;--soft-ink:#0A5A40;
@@ -501,3 +500,4 @@ html:not([data-theme=dark]) .faq summary .ico{background:var(--soft)}
 @media(max-width:700px){.sks{margin-left:-8px;margin-right:-8px;padding:22px 14px 20px;border-radius:20px}.skc{gap:12px;padding:12px;border-radius:18px}.sko{width:36px;height:36px}.sko svg{width:20px;height:20px}.skg{display:none}.ska{padding:16px;font-size:15px}.skt{margin-top:20px;gap:6px}.skt button{padding:11px 14px}
  .skt{max-width:280px;margin-left:auto;margin-right:auto}.skm{display:grid;grid-template-columns:46fr 54fr;gap:10px;padding:0}.skm img+img{position:static;width:100%;border-radius:20px;border-width:4px}.skm img:first-child{grid-column:2;height:100%;min-height:0;object-fit:cover;object-position:100% 50%;contain:size}.skm img+img{grid-column:1;grid-row:1}}
 @media(prefers-reduced-motion:reduce){.sks *,.sks *::before{animation:none!important;transition:none!important}}
+@media(max-width:700px){.skt{max-width:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.skt button{padding:10px 6px;font-size:13px;white-space:nowrap}}

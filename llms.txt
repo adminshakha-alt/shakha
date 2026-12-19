@@ -22,7 +22,8 @@ head office sees every office.
 - Reports and exports: sales, collections, outstanding, GST and UDIN reports
 - GST filing status: one click reads the filing status from the GST portal and marks those returns filed
 - Shakha Connector: invoices and receipts reach TallyPrime on their own; ITR acknowledgements and computations saved to a folder on the computer go to the client's Drive folder, and the return is marked filed; books can be brought in from a TallyPrime company
-- Sakhi: a personal assistant inside Shakha 360 for everyday office work in one command: returns, bills, notices, fees and collections
+- Sakhi: a personal assistant inside Shakha 360 for everyday office work in one command, in English or Hinglish: returns filed, bills and proformas, payments, client files by email or WhatsApp, document requests, notices, reminders, each person's pending work, fees and collections
+- TDS on fees: the firm's Form 26AS matched with the TDS in its books
 - Client Bookkeeping: a bookkeeping client's bank statements (PDF or Excel), GSTR-2A and 2B purchases and GSTR-1 or Excel sales posted into the client's own Tally company
 - GST reconciliation: each client's GSTR-1, GSTR-2A, GSTR-2B and GSTR-3B read from the GST portal; GSTR-2A and 2B matched with the books or a purchase register, GSTR-2A with GSTR-2B, GSTR-1 with GSTR-3B, ITC with GSTR-3B, supplier-wise ITC and a year view for GSTR-9
 
