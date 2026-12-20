@@ -501,3 +501,4 @@ html:not([data-theme=dark]) .faq summary .ico{background:var(--soft)}
  .skt{max-width:280px;margin-left:auto;margin-right:auto}.skm{display:grid;grid-template-columns:46fr 54fr;gap:10px;padding:0}.skm img+img{position:static;width:100%;border-radius:20px;border-width:4px}.skm img:first-child{grid-column:2;height:100%;min-height:0;object-fit:cover;object-position:100% 50%;contain:size}.skm img+img{grid-column:1;grid-row:1}}
 @media(prefers-reduced-motion:reduce){.sks *,.sks *::before{animation:none!important;transition:none!important}}
 @media(max-width:700px){.skt{max-width:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.skt button{padding:10px 6px;font-size:13px;white-space:nowrap}}
+@media (pointer:coarse){.tocd>summary{min-height:44px}}
