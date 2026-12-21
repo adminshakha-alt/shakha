@@ -11,9 +11,9 @@ head office sees every office.
 
 ## What it does
 
-- Billing: GST invoices, proformas, receipts and credit notes for every office, on the firm's own letterhead
+- Billing: GST invoices, proformas, receipts and credit notes for every office, on the firm's own letterhead; unbilled fees and open proformas in one report
 - Collections: outstanding fees, ageing and payment reminders
-- Accounts: the firm's own books (day book, ledgers, bank statements and reconciliation, trial balance, Schedule III balance sheet with notes, profit and loss, cash flow, TDS deducted and payroll), with its invoices and receipts already in; opens on a computer
+- Accounts: the firm's own books (day book, ledgers, bank statements matched with the books and reconciled from the statement, trial balance, Schedule III balance sheet with notes, profit and loss, cash flow, TDS deducted and payroll), with its invoices and receipts already in; opens on a computer
 - Compliance: GST, TDS, income-tax and ROC due dates for every client, in one To Do list
 - Work allocation: a partner and a staff member for every piece of work, with each person's workload
 - Notices and appeals: notices, hearings, orders and appeals, with every date tracked
@@ -22,7 +22,7 @@ head office sees every office.
 - Reports and exports: sales, collections, outstanding, GST and UDIN reports
 - GST filing status: one click reads the filing status from the GST portal and marks those returns filed
 - Shakha Connector: invoices and receipts reach TallyPrime on their own; ITR acknowledgements and computations saved to a folder on the computer go to the client's Drive folder, and the return is marked filed; books can be brought in from a TallyPrime company
-- Sakhi: a personal assistant inside Shakha 360 for everyday office work in one command, in English or Hinglish: returns filed, bills and proformas, payments, client files by email or WhatsApp, document requests, notices, reminders, each person's pending work, fees and collections
+- Sakhi: a personal assistant inside Shakha 360 for everyday office work in one command, in English or Hinglish: returns filed, bills and proformas (a year-end fee billed for the months filed so far), payments, client files by email or WhatsApp, document requests, notices, reminders, each person's pending work, fees and collections, outstanding by billing firm and revenue by service
 - TDS on fees: the firm's Form 26AS matched with the TDS in its books
 - Client Bookkeeping: a bookkeeping client's bank statements (PDF or Excel), GSTR-2A and 2B purchases and GSTR-1 or Excel sales posted into the client's own Tally company
 - GST reconciliation: each client's GSTR-1, GSTR-2A, GSTR-2B and GSTR-3B read from the GST portal; GSTR-2A and 2B matched with the books or a purchase register, GSTR-2A with GSTR-2B, GSTR-1 with GSTR-3B, ITC with GSTR-3B, supplier-wise ITC and a year view for GSTR-9
